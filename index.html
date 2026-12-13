@@ -22,6 +22,11 @@
 <div class="wrap">
 
   <section class="screen on" id="home">
+    <div class="installbar" id="installBar" hidden>
+      <span id="installText">装到桌面，像 App 一样离线使用</span>
+      <button id="btnInstall">安装</button>
+      <button class="ix" id="btnInstallClose" aria-label="关闭">×</button>
+    </div>
     <div class="masthead">
       <h1>五十音读音测验</h1>
       <p id="mastSub">看假名写读音，或看读音手写假名、自动核对；支持导入自己的单词表</p>
@@ -188,5 +193,6 @@
 <script src="strokes.js"></script>
 <script src="recog.js"></script>
 <script src="app.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>

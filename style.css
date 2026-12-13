@@ -19,6 +19,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(
 a{color:var(--blue)}
 
 /* ---------- home ---------- */
+.installbar{display:flex;align-items:center;gap:10px;background:var(--blue-soft);border:1px solid var(--blue);
+  border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13.5px;color:var(--blue)}
+.installbar span{flex:1;min-width:0}
+.installbar button{flex:none;border:1.5px solid var(--blue);color:#fff;background:var(--blue-fill);
+  border-radius:999px;padding:6px 16px;font-weight:600;min-height:38px}
+.installbar .ix{flex:none;border:none;background:none;color:var(--gray);font-size:20px;padding:0 4px;min-height:38px}
 .masthead{background:var(--blue-fill);color:#fff;border-radius:10px;padding:22px 22px 18px;position:relative;overflow:hidden}
 .masthead::after{content:"あいうえお";position:absolute;right:-6px;bottom:-26px;font-family:var(--kana);
   font-size:64px;font-weight:600;color:rgba(255,255,255,.08);letter-spacing:2px;pointer-events:none}
