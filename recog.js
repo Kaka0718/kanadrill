@@ -1,6 +1,8 @@
 // handwriting check for one kana: ink binned into a small grid of orientation channels and
 // blurred, then matched against the KanjiVG stroke templates in strokes.js.
 // prepareInk() is the shared preprocessing half of verify() and is exported alongside it.
+// rankKana() ranks candidates without knowing the expected answer.
+// verify() is a thin proxy over verifyKana(), whose decision runs on rankPrepared().
 (function () {
 
 const T = typeof STROKES !== 'undefined' ? STROKES : require('./strokes.js');
@@ -241,6 +243,29 @@ const BIG = { 'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': '�
   'ァ': 'ア', 'ィ': 'イ', 'ゥ': 'ウ', 'ェ': 'エ', 'ォ': 'オ', 'ッ': 'ツ', 'ャ': 'ヤ', 'ュ': 'ユ', 'ョ': 'ヨ' };
 const same = (a, b) => a === b || BIG[a] === b || BIG[b] === a || (BIG[a] && BIG[a] === BIG[b]);
 
+// character metadata, built once from explicit membership lists instead of Unicode
+// range tests, so dakuten, handakuten, small kana (of yoon compounds) and the
+// long-vowel mark are classified exactly: script, shapeGroup (the kana whose shape
+// this one shares, per BIG) and sizeClass. the mark is common to both scripts.
+// anything not listed gets an explicit 'unknown', never a silent guess.
+const HIRA_CHARS = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'
+  + 'がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ'
+  + 'ゔぁぃぅぇぉっゃゅょ';
+const KATA_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン'
+  + 'ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポヴ'
+  + 'ァィゥェォッャュョ';
+const META = {};
+for (const c of HIRA_CHARS) META[c] = { script: 'hiragana', shapeGroup: BIG[c] || c, sizeClass: BIG[c] ? 'small' : 'normal' };
+for (const c of KATA_CHARS) META[c] = { script: 'katakana', shapeGroup: BIG[c] || c, sizeClass: BIG[c] ? 'small' : 'normal' };
+META['ー'] = { script: 'common', shapeGroup: 'ー', sizeClass: 'normal' };
+const metaOf = c => META[c] || { script: 'unknown', shapeGroup: c, sizeClass: 'unknown' };
+
+// public view of an internal ranked candidate - no feature vectors or templates leak
+const publicCandidate = s => {
+  const m = metaOf(s.char);
+  return { char: s.char, distance: s.distance, shapeGroup: m.shapeGroup, script: m.script };
+};
+
 function dist(a, b) {
   const n = a.length;
   let s = 0;
@@ -276,7 +301,7 @@ function voiceLean(fs, a, b) {
 function refuse(reason, d, other) {
   const r = { ok: false, reason };
   if (d != null) r.d = d;
-  if (other && other.d <= CFG.SHOW) r.looksLike = other.c;
+  if (other && other.distance <= CFG.SHOW) r.looksLike = other.char;
   return r;
 }
 
@@ -337,36 +362,170 @@ function prepareInk(raw, options = {}) {
   };
 }
 
-function verify(raw, expected) {
-  const pre = prepareInk(raw);
-  if (!pre) return { ok: false, reason: 'empty' };
-  const qs = pre.features.coarse;
-  const scores = POOL.map(c => { const m = match(qs, F.tmpl(c)); return { c, d: m.d, f: m.f }; }).sort((a, b) => a.d - b.d);
-  const mine = scores.filter(s => same(s.c, expected))[0];
-  const other = scores.filter(s => !same(s.c, expected))[0];
+// the four refusal gates of the old verify, walked over the full ranking that
+// rankPrepared produced. thresholds and order untouched: ABS / TURND+TURN, then
+// VOICE/voiceLean on the fine map, then lean() against every rival ranked ahead of
+// the expected shape, then RATIO/SLACK. expected is located in the full ranking, so
+// it is found even when it ranks far below any reported top-K
+function judge(ranked, prepared, expected) {
+  const mine = ranked.find(s => same(s.char, expected));
+  const other = ranked.find(s => !same(s.char, expected));
   if (!mine) return refuse('shape', null, other);
-  const dExp = mine.d, exp = F.tmpl(mine.c);
+  const dExp = mine.distance, exp = F.tmpl(mine.char);
 
-  if (dExp > CFG.ABS || (dExp > CFG.TURND && pre.turning > CFG.TURN))
+  if (dExp > CFG.ABS || (dExp > CFG.TURND && prepared.turning > CFG.TURN))
     return refuse('shape', dExp, other);
 
   const twins = (VOICE[expected] || []).filter(c => T[c]);
   if (twins.length) {
-    const fs = pre.features.fine;
+    const fs = prepared.features.fine;
     for (const t of twins) {
-      if (voiceLean(fs, mine.c, t) > CFG.TWIN) return { ok: false, reason: 'voice', d: dExp, looksLike: t };
+      if (voiceLean(fs, mine.char, t) > CFG.TWIN) return { ok: false, reason: 'voice', d: dExp, looksLike: t };
     }
   }
-  for (const s of scores) {
-    if (s.d >= dExp) break;
-    if (same(s.c, expected)) continue;
-    if (lean(mine.f, exp, s.f, F.tmpl(s.c)) > CFG.RIVAL) return { ok: false, reason: 'shape', d: dExp, looksLike: s.c };
+  for (const s of ranked) {
+    if (s.distance >= dExp) break;
+    if (same(s.char, expected)) continue;
+    if (lean(mine.feature, exp, s.feature, F.tmpl(s.char)) > CFG.RIVAL)
+      return { ok: false, reason: 'shape', d: dExp, looksLike: s.char };
   }
-  if (dExp > scores[0].d * CFG.RATIO + CFG.SLACK) return refuse('shape', dExp, other);
+  if (dExp > ranked[0].distance * CFG.RATIO + CFG.SLACK) return refuse('shape', dExp, other);
   return { ok: true, d: dExp };
 }
 
-const api = { verify, prepareInk, VOICE };
+/**
+ * Check already-prepared ink against an expected kana. The decision runs over the
+ * FULL rankPrepared ranking - options may carry { script } to restrict the pool,
+ * but no topK is honoured here: the gates always see the complete ranking. Returns
+ * the classic verify verdict: { ok, d?, reason?, looksLike? }.
+ */
+function verifyPrepared(prepared, expected, options = {}) {
+  return judge(rankPrepared(prepared, { script: options.script }), prepared, expected);
+}
+
+/**
+ * verifyKana(raw, expected, options = {}) - check one kana box against the expected
+ * character and report what the ink actually looked like, without needing the old
+ * verify's private scoring path.
+ *
+ * options: { topK = 5, script = 'all' }. topK (when given) must be a positive integer
+ * and script one of 'all' | 'hiragana' | 'katakana'; anything else throws a
+ * RangeError. The decision always uses the FULL ranking - expected is located in it
+ * even when it ranks far below topK - topK only trims the reported candidates.
+ *
+ * Returns a superset of the classic verify result (ok / d / reason / looksLike work
+ * exactly as before):
+ *   {
+ *     ok,          // the same verdict the old verify gave
+ *     expected,    // the expected character, echoed back
+ *     recognized,  // the top-ranked candidate, null when the ink is empty
+ *     d,           // distance to the expected shape, null when there is none
+ *     margin,      // gap between the first two reported candidates
+ *     looksLike,   // the rival the ink resembles, null when none is shown
+ *     reason,      // 'empty' | 'shape' | 'voice', null on success
+ *     candidates,  // [{char, distance, shapeGroup, script}], topK entries long
+ *   }
+ */
+function verifyKana(raw, expected, options = {}) {
+  if (options.topK != null && (!Number.isInteger(options.topK) || options.topK < 1))
+    throw new RangeError(`topK must be a positive integer, got ${options.topK}`);
+  const prepared = prepareInk(raw);
+  if (!prepared) {
+    return { ok: false, expected, recognized: null, d: null, margin: null, looksLike: null, reason: 'empty', candidates: [] };
+  }
+  const ranked = rankPrepared(prepared, { script: options.script });
+  const base = judge(ranked, prepared, expected);
+  const topK = options.topK == null ? 5 : options.topK;
+  const candidates = ranked.slice(0, topK).map(publicCandidate);
+  return {
+    ok: base.ok,
+    expected,
+    recognized: ranked[0].char,
+    d: base.d != null ? base.d : null,
+    margin: candidates.length >= 2 ? candidates[1].distance - candidates[0].distance : null,
+    looksLike: base.looksLike != null ? base.looksLike : null,
+    reason: base.reason != null ? base.reason : null,
+    candidates,
+  };
+}
+
+// classic verify, kept as a thin proxy over verifyKana so every existing caller -
+// app.js included - keeps working unchanged
+function verify(raw, expected) {
+  return verifyKana(raw, expected);
+}
+
+// score one candidate template against prepared ink: the same coarse-map match verify
+// uses, keeping the best frame's feature vector. the feature/template fields are for
+// internal use - rankKana rebuilds its output without them
+function scoreCandidate(prepared, char) {
+  const template = F.tmpl(char);
+  const m = match(prepared.features.coarse, template);
+  return { char, distance: m.d, feature: m.f, template };
+}
+
+// candidate pools per script. 'all' is the recognition pool itself; hiragana and
+// katakana both keep the long-vowel mark because either script may write it. pools
+// are built once from the cached meta and memoised
+const POOLS = {};
+function getCandidatePool(script = 'all') {
+  if (script === 'all') return POOL;
+  let pool = POOLS[script];
+  if (!pool) {
+    if (script !== 'hiragana' && script !== 'katakana')
+      throw new RangeError(`unknown script "${script}" (expected all, hiragana or katakana)`);
+    pool = POOL.filter(c => { const s = metaOf(c).script; return s === script || s === 'common'; });
+    POOLS[script] = pool;
+  }
+  return pool;
+}
+
+// full ranking over one pool: every candidate is scored - no early cut - ties keep
+// the pool's fixed order, and only the result is sliced to topK
+function rankPrepared(prepared, options = {}) {
+  const pool = getCandidatePool(options.script == null ? 'all' : options.script);
+  const ranked = pool
+    .map((c, i) => { const s = scoreCandidate(prepared, c); s.order = i; return s; })
+    .sort((a, b) => a.distance - b.distance || a.order - b.order);
+  const topK = options.topK == null ? ranked.length : options.topK;
+  return ranked.slice(0, topK);
+}
+
+/**
+ * Recognise one handwriting query without knowing the expected answer. The ink is
+ * prepared once (prepareInk), every candidate in the script pool is scored against
+ * the cached templates, and the ranked list is cut to topK only at the end.
+ *
+ * options: { topK = 5, script = 'all' }. topK must be a positive integer and script
+ * one of 'all' | 'hiragana' | 'katakana'; anything else throws a RangeError. Small
+ * kana and their big counterparts stay separate candidates - each template keeps its
+ * own identity, nothing is merged or deduplicated.
+ *
+ * Returns:
+ *   { ok: true,  recognized, candidates: [{ char, distance, shapeGroup, script }],
+ *     margin, reason: null }
+ *   { ok: false, recognized: null, candidates: [], margin: null, reason: 'empty' }
+ *
+ * candidates carry the raw template distance - no probability or confidence is
+ * derived from it. margin is the distance gap between the first two returned
+ * candidates, null when fewer than two are returned.
+ */
+function rankKana(raw, { topK = 5, script = 'all' } = {}) {
+  if (!Number.isInteger(topK) || topK < 1)
+    throw new RangeError(`topK must be a positive integer, got ${topK}`);
+  const prepared = prepareInk(raw);
+  if (!prepared) return { ok: false, recognized: null, candidates: [], margin: null, reason: 'empty' };
+  const ranked = rankPrepared(prepared, { topK, script });
+  return {
+    ok: true,
+    recognized: ranked[0].char,
+    candidates: ranked.map(publicCandidate),
+    margin: ranked.length >= 2 ? ranked[1].distance - ranked[0].distance : null,
+    reason: null,
+  };
+}
+
+const api = { verify, verifyKana, verifyPrepared, prepareInk, rankKana, VOICE };
 if (typeof module !== 'undefined') module.exports = api;
 else window.KanaRecog = api;
 
