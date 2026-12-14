@@ -1,5 +1,6 @@
 // handwriting check for one kana: ink binned into a small grid of orientation channels and
-// blurred, then matched against the KanjiVG stroke templates in strokes.js
+// blurred, then matched against the KanjiVG stroke templates in strokes.js.
+// prepareInk() is the shared preprocessing half of verify() and is exported alongside it.
 (function () {
 
 const T = typeof STROKES !== 'undefined' ? STROKES : require('./strokes.js');
@@ -279,24 +280,79 @@ function refuse(reason, d, other) {
   return r;
 }
 
-function verify(raw, expected) {
-  if (!Array.isArray(raw)) return { ok: false, reason: 'empty' };
+// every point of every stroke must be a finite [x, y] pair. a stray NaN, Infinity or
+// non-numeric coordinate would otherwise be coerced silently into a shape by the
+// featurizer's arithmetic, so ink carrying one is invalid outright - no partial cleaning
+function plausible(strokes) {
+  for (const s of strokes) {
+    if (!Array.isArray(s)) return false;
+    for (const p of s) {
+      if (!Array.isArray(p) || p.length < 2) return false;
+      if (!Number.isFinite(p[0]) || !Number.isFinite(p[1])) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Validate and preprocess one handwriting query - the shared front half of verify().
+ *
+ * Pipeline: input check -> drop empty strokes -> coordinate validation -> inkSize ->
+ * smooth -> turning -> coarse features (F.all). The fine features (FF.all, used to
+ * tell a dakuten from a handakuten) are computed lazily, on first access of
+ * `features.fine`, and cached.
+ *
+ * Returns null when the ink is not a plausible trace: non-array input, nothing left
+ * after filtering empty strokes, any illegal coordinate, or fewer than two usable
+ * points. Callers should handle null the way verify handles its 'empty' case.
+ *
+ * options is reserved for future tuning; it has no defined keys in this stage and
+ * unknown options are ignored.
+ *
+ * Returns:
+ *   {
+ *     strokes,           // smoothed ink - the geometry every later stage consumes
+ *     inkSize,           // long side of the raw (pre-smooth) ink bounding box
+ *     turning,           // total turning of the smoothed ink
+ *     features: {
+ *       coarse,          // F.all() of the smoothed ink, one map per pre-warp frame
+ *       fine,            // FF.all() of the smoothed ink, lazy + cached
+ *     },
+ *   }
+ */
+function prepareInk(raw, options = {}) {
+  if (!Array.isArray(raw)) return null;
   const ink = raw.filter(s => s && s.length);
-  const strokes = smooth(ink, CFG.SMOOTHMAX * inkSize(ink));
-  const qs = F.all(strokes);
-  if (!qs) return { ok: false, reason: 'empty' };
+  if (!plausible(ink)) return null;
+  const size = inkSize(ink);
+  const strokes = smooth(ink, CFG.SMOOTHMAX * size);
+  const coarse = F.all(strokes);
+  if (!coarse) return null;
+  let fine = null;
+  return {
+    strokes,
+    inkSize: size,
+    turning: turning(strokes),
+    features: { coarse, get fine() { return fine || (fine = FF.all(strokes)); } },
+  };
+}
+
+function verify(raw, expected) {
+  const pre = prepareInk(raw);
+  if (!pre) return { ok: false, reason: 'empty' };
+  const qs = pre.features.coarse;
   const scores = POOL.map(c => { const m = match(qs, F.tmpl(c)); return { c, d: m.d, f: m.f }; }).sort((a, b) => a.d - b.d);
   const mine = scores.filter(s => same(s.c, expected))[0];
   const other = scores.filter(s => !same(s.c, expected))[0];
   if (!mine) return refuse('shape', null, other);
   const dExp = mine.d, exp = F.tmpl(mine.c);
 
-  if (dExp > CFG.ABS || (dExp > CFG.TURND && turning(strokes) > CFG.TURN))
+  if (dExp > CFG.ABS || (dExp > CFG.TURND && pre.turning > CFG.TURN))
     return refuse('shape', dExp, other);
 
   const twins = (VOICE[expected] || []).filter(c => T[c]);
   if (twins.length) {
-    const fs = FF.all(strokes);
+    const fs = pre.features.fine;
     for (const t of twins) {
       if (voiceLean(fs, mine.c, t) > CFG.TWIN) return { ok: false, reason: 'voice', d: dExp, looksLike: t };
     }
@@ -310,7 +366,7 @@ function verify(raw, expected) {
   return { ok: true, d: dExp };
 }
 
-const api = { verify, VOICE };
+const api = { verify, prepareInk, VOICE };
 if (typeof module !== 'undefined') module.exports = api;
 else window.KanaRecog = api;
 
