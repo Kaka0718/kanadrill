@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const STROKES = require('../strokes.js');
-const { verify, VOICE } = require('../recog.js');
+const { verify, rankKana, VOICE } = require('../recog.js');
 
 // synthetic sloppy writing: affine wobble, elastic warp, jitter, plus the structural things
 // people actually do - joining two strokes, splitting one, writing them out of order
@@ -162,4 +162,56 @@ test('the feedback names a lookalike only when there is one', () => {
   assert.equal(v.looksLike, 'め');
   assert.equal(verify(STROKES['は'], 'ぱ').reason, 'voice');
   assert.equal(verify([[[20, 30], [80, 40], [20, 60], [80, 70]]], 'ぬ').reason, 'shape');
+});
+
+// ===== task 4: confusable and voiced pairs, both directions =====
+// baseline with the fixed seeds below: ぬ/め refuses 13/14 (one heavy leak), the
+// other pairs 14/14 - the 0.90 bar keeps two points of cross-platform float margin
+test('confusable pairs are refused in both directions', () => {
+  const PAIRS = [['ぬ', 'め'], ['れ', 'ね'], ['わ', 'ね'], ['シ', 'ツ'], ['ソ', 'ン']];
+  for (const [a, b] of PAIRS) {
+    let ref = 0, n = 0;
+    for (const [x, e] of [[a, b], [b, a]]) {
+      n++; if (!verify(STROKES[x], e).ok) ref++;
+      for (const p of ['medium', 'heavy']) for (let s = 1; s <= 3; s++) {
+        n++; if (!verify(hand(STROKES[x], p, x.codePointAt(0) * 17 + s * 3 + 11, null), e).ok) ref++;
+      }
+    }
+    console.log(`  ${a}/${b}: refused ${ref}/${n}`);
+    assert.ok(ref / n >= 0.90, `${a}/${b} refused only ${ref}/${n}`);
+  }
+});
+
+// baseline with the fixed seeds below: every refusal goes through the voice gate,
+// か/が and ウ/ヴ leak one heavy sample each (13/14), the rest 14/14
+test('voiced twin pairs are refused in both directions', () => {
+  const PAIRS = [['か', 'が'], ['は', 'ば'], ['は', 'ぱ'], ['ば', 'ぱ'], ['ウ', 'ヴ']];
+  for (const [a, b] of PAIRS) {
+    let ref = 0, n = 0;
+    const reasons = new Set();
+    for (const [x, e] of [[a, b], [b, a]]) {
+      n++; const clean = verify(STROKES[x], e);
+      if (!clean.ok) { ref++; reasons.add(clean.reason); }
+      for (const p of ['medium', 'heavy']) for (let s = 1; s <= 3; s++) {
+        n++; const v = verify(hand(STROKES[x], p, x.codePointAt(0) * 19 + s * 5 + 7, null), e);
+        if (!v.ok) { ref++; reasons.add(v.reason); }
+      }
+    }
+    console.log(`  ${a}/${b}: refused ${ref}/${n} reasons=[${[...reasons].join(',')}]`);
+    assert.ok(ref / n >= 0.90, `${a}/${b} refused only ${ref}/${n}`);
+    assert.ok(reasons.has('voice'), `${a}/${b} was not refused via the voice gate`);
+  }
+});
+
+// same-shape pairs: the small identity wins the ranking when its own shape is
+// written, the big shape sits right behind it, and verify stays compatible both ways
+test('same-shape pairs keep identity yet stay compatible', () => {
+  for (const [big, small] of [['つ', 'っ'], ['や', 'ゃ'], ['ツ', 'ッ'], ['ヨ', 'ョ']]) {
+    assert.equal(verify(STROKES[big], small).ok, true, `${big} as ${small}`);
+    assert.equal(verify(STROKES[small], small).ok, true, `${small} as ${small}`);
+    const r = rankKana(STROKES[small], { topK: 2, script: 'all' });
+    assert.equal(r.candidates[0].char, small, `${small} lost the top spot`);
+    assert.equal(r.candidates[1].char, big, `${big} is not the runner-up of ${small}`);
+    assert.ok(r.candidates[1].distance < 0.05, `${big} drifted away from ${small}`);
+  }
 });
