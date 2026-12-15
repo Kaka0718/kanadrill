@@ -19,6 +19,17 @@
 
 在线用（原版）：https://shaoth-c.github.io/kanadrill/
 
+## Android APK（Capacitor 云端构建）
+
+保留原 Web 应用与识别算法，用 Capacitor 8 把站点封成 Android 应用，由 GitHub Actions 云端打包：
+
+- **自动构建**：push 到 `main`、PR、`workflow_dispatch`（手动触发）均会构建；推送 `v*` Tag 还会创建 Release 并附上 APK。
+- **下载 APK**：进入仓库 Actions → 对应 **Build Android APK** 运行 → Artifacts → `KanaDrill-Android-APK`（含 `KanaDrill-debug.apk` 与 `build-info.txt`，保留 14 天）。
+- **安装**：下载后把 APK 传到 Android 手机，允许「安装未知来源应用」后打开安装（Debug 版无需签名密钥）。
+- **应用信息**：名称 `KanaDrill`，包名 `com.kanadrill.app`，minSdk 24 / targetSdk 36。
+- **本地构建**（可选，需 Android SDK + JDK 21）：`npm ci && npm run prepare:web && npx cap sync android && cd android && ./gradlew assembleDebug`。
+- Web 资源由 `tools/prepare-web.js` 从仓库根目录白名单复制到 `www/`（不含 node_modules、测试与数据工具），`npx cap sync android` 再同步到 Android 工程。改了页面/脚本后重新执行上述命令即可。
+
 ## 能干什么
 
 - 认读：屏幕出假名（单词或单个假名），输入罗马字，自动批改。接受 Hepburn / 训令式 / 长音符号 / nn 这些写法，答错时逐个假名标注读音，告诉你错在哪一个。
