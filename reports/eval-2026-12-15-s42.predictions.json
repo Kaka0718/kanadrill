@@ -1,0 +1,2190 @@
+{
+  "report": "reports/eval-2026-12-15-s42.json",
+  "seed": 42,
+  "predictions": [
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "つ",
+      "recognized": "つ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 6.9055000000000035,
+      "imposters": [
+        {
+          "expected": "ん",
+          "accepted": false
+        },
+        {
+          "expected": "へ",
+          "accepted": false
+        },
+        {
+          "expected": "れ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ェ",
+      "recognized": "ェ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.6219999999999857,
+      "imposters": [
+        {
+          "expected": "バ",
+          "accepted": false
+        },
+        {
+          "expected": "レ",
+          "accepted": false
+        },
+        {
+          "expected": "ピ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ザ",
+      "recognized": "ザ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 4.198100000000011,
+      "imposters": [
+        {
+          "expected": "ポ",
+          "accepted": false
+        },
+        {
+          "expected": "プ",
+          "accepted": false
+        },
+        {
+          "expected": "ォ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "プ",
+      "recognized": "プ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.4894000000000176,
+      "imposters": [
+        {
+          "expected": "ブ",
+          "accepted": false
+        },
+        {
+          "expected": "ソ",
+          "accepted": false
+        },
+        {
+          "expected": "シ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "コ",
+      "recognized": "コ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.321700000000021,
+      "imposters": [
+        {
+          "expected": "ド",
+          "accepted": false
+        },
+        {
+          "expected": "ゼ",
+          "accepted": false
+        },
+        {
+          "expected": "ヴ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ユ",
+      "recognized": "ュ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": false,
+      "latencyMs": 1.6008000000000209,
+      "imposters": [
+        {
+          "expected": "ゼ",
+          "accepted": false
+        },
+        {
+          "expected": "キ",
+          "accepted": false
+        },
+        {
+          "expected": "セ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "セ",
+      "recognized": "セ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.8744000000000085,
+      "imposters": [
+        {
+          "expected": "ギ",
+          "accepted": false
+        },
+        {
+          "expected": "ォ",
+          "accepted": false
+        },
+        {
+          "expected": "シ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ゼ",
+      "recognized": "ゼ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.909400000000005,
+      "imposters": [
+        {
+          "expected": "ヲ",
+          "accepted": false
+        },
+        {
+          "expected": "ケ",
+          "accepted": false
+        },
+        {
+          "expected": "ッ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ぷ",
+      "recognized": "ぷ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.552099999999996,
+      "imposters": [
+        {
+          "expected": "ぐ",
+          "accepted": false
+        },
+        {
+          "expected": "よ",
+          "accepted": false
+        },
+        {
+          "expected": "ん",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "も",
+      "recognized": "も",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.4621999999999957,
+      "imposters": [
+        {
+          "expected": "あ",
+          "accepted": false
+        },
+        {
+          "expected": "の",
+          "accepted": false
+        },
+        {
+          "expected": "べ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "そ",
+      "recognized": "そ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 4.827200000000005,
+      "imposters": [
+        {
+          "expected": "ま",
+          "accepted": false
+        },
+        {
+          "expected": "も",
+          "accepted": false
+        },
+        {
+          "expected": "せ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ぎ",
+      "recognized": "ぎ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 4.277799999999985,
+      "imposters": [
+        {
+          "expected": "ー",
+          "accepted": false
+        },
+        {
+          "expected": "や",
+          "accepted": false
+        },
+        {
+          "expected": "ま",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "フ",
+      "recognized": "フ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.0080000000000098,
+      "imposters": [
+        {
+          "expected": "マ",
+          "accepted": false
+        },
+        {
+          "expected": "メ",
+          "accepted": false
+        },
+        {
+          "expected": "ン",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ァ",
+      "recognized": "ア",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": false,
+      "latencyMs": 1.498700000000042,
+      "imposters": [
+        {
+          "expected": "ィ",
+          "accepted": false
+        },
+        {
+          "expected": "ハ",
+          "accepted": false
+        },
+        {
+          "expected": "バ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ぺ",
+      "recognized": "ぺ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.040200000000027,
+      "imposters": [
+        {
+          "expected": "か",
+          "accepted": false
+        },
+        {
+          "expected": "う",
+          "accepted": false
+        },
+        {
+          "expected": "ぶ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ズ",
+      "recognized": "ズ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.558300000000031,
+      "imposters": [
+        {
+          "expected": "ケ",
+          "accepted": false
+        },
+        {
+          "expected": "ド",
+          "accepted": false
+        },
+        {
+          "expected": "モ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "で",
+      "recognized": "で",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.9809999999999945,
+      "imposters": [
+        {
+          "expected": "り",
+          "accepted": false
+        },
+        {
+          "expected": "ず",
+          "accepted": false
+        },
+        {
+          "expected": "も",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "な",
+      "recognized": "な",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.8856000000000108,
+      "imposters": [
+        {
+          "expected": "め",
+          "accepted": false
+        },
+        {
+          "expected": "け",
+          "accepted": false
+        },
+        {
+          "expected": "よ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ギ",
+      "recognized": "ギ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 4.63979999999998,
+      "imposters": [
+        {
+          "expected": "ゴ",
+          "accepted": false
+        },
+        {
+          "expected": "ゲ",
+          "accepted": false
+        },
+        {
+          "expected": "ー",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ヤ",
+      "recognized": "ヤ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.7164999999999964,
+      "imposters": [
+        {
+          "expected": "ガ",
+          "accepted": false
+        },
+        {
+          "expected": "ズ",
+          "accepted": false
+        },
+        {
+          "expected": "セ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "リ",
+      "recognized": "リ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.4406000000000176,
+      "imposters": [
+        {
+          "expected": "プ",
+          "accepted": false
+        },
+        {
+          "expected": "キ",
+          "accepted": false
+        },
+        {
+          "expected": "ゥ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ネ",
+      "recognized": "ネ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.1444000000000187,
+      "imposters": [
+        {
+          "expected": "グ",
+          "accepted": false
+        },
+        {
+          "expected": "ヅ",
+          "accepted": false
+        },
+        {
+          "expected": "ビ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ぞ",
+      "recognized": "ぞ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 4.4220000000000255,
+      "imposters": [
+        {
+          "expected": "そ",
+          "accepted": false
+        },
+        {
+          "expected": "め",
+          "accepted": false
+        },
+        {
+          "expected": "ぴ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "レ",
+      "recognized": "レ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.752900000000011,
+      "imposters": [
+        {
+          "expected": "ク",
+          "accepted": false
+        },
+        {
+          "expected": "モ",
+          "accepted": false
+        },
+        {
+          "expected": "ブ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "ぢ",
+      "recognized": "ぢ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.914199999999994,
+      "imposters": [
+        {
+          "expected": "ま",
+          "accepted": false
+        },
+        {
+          "expected": "ー",
+          "accepted": false
+        },
+        {
+          "expected": "を",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-48975d88",
+      "expected": "マ",
+      "recognized": "マ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.5803000000000225,
+      "imposters": [
+        {
+          "expected": "ス",
+          "accepted": false
+        },
+        {
+          "expected": "ミ",
+          "accepted": false
+        },
+        {
+          "expected": "ト",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ぱ",
+      "recognized": "ぱ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 5.171699999999987,
+      "imposters": [
+        {
+          "expected": "ね",
+          "accepted": false
+        },
+        {
+          "expected": "く",
+          "accepted": false
+        },
+        {
+          "expected": "が",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "サ",
+      "recognized": "サ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.6515999999999735,
+      "imposters": [
+        {
+          "expected": "ユ",
+          "accepted": false
+        },
+        {
+          "expected": "ィ",
+          "accepted": false
+        },
+        {
+          "expected": "マ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ゆ",
+      "recognized": "ゅ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": false,
+      "latencyMs": 2.629699999999957,
+      "imposters": [
+        {
+          "expected": "じ",
+          "accepted": false
+        },
+        {
+          "expected": "す",
+          "accepted": false
+        },
+        {
+          "expected": "ぐ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ね",
+      "recognized": "ね",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.579900000000009,
+      "imposters": [
+        {
+          "expected": "と",
+          "accepted": false
+        },
+        {
+          "expected": "ど",
+          "accepted": false
+        },
+        {
+          "expected": "を",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "メ",
+      "recognized": "メ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.8770000000000095,
+      "imposters": [
+        {
+          "expected": "ズ",
+          "accepted": false
+        },
+        {
+          "expected": "ダ",
+          "accepted": false
+        },
+        {
+          "expected": "ヲ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ド",
+      "recognized": "ド",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.1206000000000245,
+      "imposters": [
+        {
+          "expected": "マ",
+          "accepted": false
+        },
+        {
+          "expected": "エ",
+          "accepted": false
+        },
+        {
+          "expected": "ェ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "け",
+      "recognized": "け",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.683300000000031,
+      "imposters": [
+        {
+          "expected": "お",
+          "accepted": false
+        },
+        {
+          "expected": "づ",
+          "accepted": false
+        },
+        {
+          "expected": "る",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "べ",
+      "recognized": "べ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.6065000000000396,
+      "imposters": [
+        {
+          "expected": "よ",
+          "accepted": false
+        },
+        {
+          "expected": "ら",
+          "accepted": false
+        },
+        {
+          "expected": "ち",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "っ",
+      "recognized": "つ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": false,
+      "latencyMs": 1.358000000000004,
+      "imposters": [
+        {
+          "expected": "け",
+          "accepted": false
+        },
+        {
+          "expected": "ゅ",
+          "accepted": false
+        },
+        {
+          "expected": "ざ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "フ",
+      "recognized": "フ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.9639000000000237,
+      "imposters": [
+        {
+          "expected": "ド",
+          "accepted": false
+        },
+        {
+          "expected": "ポ",
+          "accepted": false
+        },
+        {
+          "expected": "ジ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ほ",
+      "recognized": "ほ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 5.039500000000032,
+      "imposters": [
+        {
+          "expected": "ぞ",
+          "accepted": false
+        },
+        {
+          "expected": "い",
+          "accepted": false
+        },
+        {
+          "expected": "び",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "つ",
+      "recognized": "つ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.1048000000000116,
+      "imposters": [
+        {
+          "expected": "ぐ",
+          "accepted": false
+        },
+        {
+          "expected": "い",
+          "accepted": false
+        },
+        {
+          "expected": "あ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ヒ",
+      "recognized": "ヒ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.532100000000014,
+      "imposters": [
+        {
+          "expected": "ノ",
+          "accepted": false
+        },
+        {
+          "expected": "バ",
+          "accepted": false
+        },
+        {
+          "expected": "セ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "あ",
+      "recognized": "あ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.3759000000000015,
+      "imposters": [
+        {
+          "expected": "へ",
+          "accepted": false
+        },
+        {
+          "expected": "ー",
+          "accepted": false
+        },
+        {
+          "expected": "ご",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ヅ",
+      "recognized": "ヅ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.0652000000000044,
+      "imposters": [
+        {
+          "expected": "フ",
+          "accepted": false
+        },
+        {
+          "expected": "ゼ",
+          "accepted": false
+        },
+        {
+          "expected": "ジ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "せ",
+      "recognized": "せ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 4.5960999999999785,
+      "imposters": [
+        {
+          "expected": "ゅ",
+          "accepted": false
+        },
+        {
+          "expected": "こ",
+          "accepted": false
+        },
+        {
+          "expected": "だ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "モ",
+      "recognized": "モ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.8000999999999294,
+      "imposters": [
+        {
+          "expected": "サ",
+          "accepted": false
+        },
+        {
+          "expected": "ナ",
+          "accepted": false
+        },
+        {
+          "expected": "ア",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "キ",
+      "recognized": "キ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.71569999999997,
+      "imposters": [
+        {
+          "expected": "ド",
+          "accepted": false
+        },
+        {
+          "expected": "ヂ",
+          "accepted": false
+        },
+        {
+          "expected": "チ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "も",
+      "recognized": "も",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.8739000000000487,
+      "imposters": [
+        {
+          "expected": "た",
+          "accepted": false
+        },
+        {
+          "expected": "じ",
+          "accepted": false
+        },
+        {
+          "expected": "ら",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "う",
+      "recognized": "う",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.7058000000000675,
+      "imposters": [
+        {
+          "expected": "ぶ",
+          "accepted": false
+        },
+        {
+          "expected": "へ",
+          "accepted": false
+        },
+        {
+          "expected": "え",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ト",
+      "recognized": "ト",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.67349999999999,
+      "imposters": [
+        {
+          "expected": "シ",
+          "accepted": false
+        },
+        {
+          "expected": "ロ",
+          "accepted": false
+        },
+        {
+          "expected": "ガ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ヌ",
+      "recognized": "ヌ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.106399999999894,
+      "imposters": [
+        {
+          "expected": "ェ",
+          "accepted": false
+        },
+        {
+          "expected": "ィ",
+          "accepted": false
+        },
+        {
+          "expected": "タ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "に",
+      "recognized": "に",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.6680999999999813,
+      "imposters": [
+        {
+          "expected": "の",
+          "accepted": false
+        },
+        {
+          "expected": "こ",
+          "accepted": false
+        },
+        {
+          "expected": "ろ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "め",
+      "recognized": "め",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.598899999999958,
+      "imposters": [
+        {
+          "expected": "で",
+          "accepted": false
+        },
+        {
+          "expected": "ね",
+          "accepted": false
+        },
+        {
+          "expected": "き",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ム",
+      "recognized": "ム",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.598799999999983,
+      "imposters": [
+        {
+          "expected": "ゲ",
+          "accepted": false
+        },
+        {
+          "expected": "ロ",
+          "accepted": false
+        },
+        {
+          "expected": "ベ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-dae20219",
+      "expected": "ァ",
+      "recognized": "ア",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": false,
+      "latencyMs": 1.5086999999999762,
+      "imposters": [
+        {
+          "expected": "ク",
+          "accepted": false
+        },
+        {
+          "expected": "ブ",
+          "accepted": false
+        },
+        {
+          "expected": "チ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "や",
+      "recognized": "や",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.9107999999999947,
+      "imposters": [
+        {
+          "expected": "げ",
+          "accepted": false
+        },
+        {
+          "expected": "ろ",
+          "accepted": false
+        },
+        {
+          "expected": "ぢ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ダ",
+      "recognized": "ダ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.383399999999938,
+      "imposters": [
+        {
+          "expected": "ャ",
+          "accepted": false
+        },
+        {
+          "expected": "ギ",
+          "accepted": false
+        },
+        {
+          "expected": "ゼ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "グ",
+      "recognized": "グ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.1008000000000493,
+      "imposters": [
+        {
+          "expected": "ー",
+          "accepted": false
+        },
+        {
+          "expected": "ピ",
+          "accepted": false
+        },
+        {
+          "expected": "モ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "タ",
+      "recognized": "タ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.5879999999999654,
+      "imposters": [
+        {
+          "expected": "ゾ",
+          "accepted": false
+        },
+        {
+          "expected": "ェ",
+          "accepted": false
+        },
+        {
+          "expected": "コ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "な",
+      "recognized": "な",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.8238000000000056,
+      "imposters": [
+        {
+          "expected": "う",
+          "accepted": false
+        },
+        {
+          "expected": "め",
+          "accepted": false
+        },
+        {
+          "expected": "る",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "べ",
+      "recognized": "べ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.5177999999999656,
+      "imposters": [
+        {
+          "expected": "な",
+          "accepted": false
+        },
+        {
+          "expected": "き",
+          "accepted": false
+        },
+        {
+          "expected": "う",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ワ",
+      "recognized": "ワ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.6484000000000378,
+      "imposters": [
+        {
+          "expected": "モ",
+          "accepted": false
+        },
+        {
+          "expected": "ピ",
+          "accepted": false
+        },
+        {
+          "expected": "ョ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ぎ",
+      "recognized": "ぎ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.727300000000014,
+      "imposters": [
+        {
+          "expected": "ざ",
+          "accepted": false
+        },
+        {
+          "expected": "あ",
+          "accepted": false
+        },
+        {
+          "expected": "ろ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ノ",
+      "recognized": "ノ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.2214999999999918,
+      "imposters": [
+        {
+          "expected": "ホ",
+          "accepted": false
+        },
+        {
+          "expected": "ペ",
+          "accepted": false
+        },
+        {
+          "expected": "ギ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "バ",
+      "recognized": "バ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.6590000000001055,
+      "imposters": [
+        {
+          "expected": "ッ",
+          "accepted": false
+        },
+        {
+          "expected": "ユ",
+          "accepted": false
+        },
+        {
+          "expected": "キ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "づ",
+      "recognized": "づ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.689799999999991,
+      "imposters": [
+        {
+          "expected": "ぴ",
+          "accepted": false
+        },
+        {
+          "expected": "も",
+          "accepted": false
+        },
+        {
+          "expected": "か",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "パ",
+      "recognized": "パ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.616200000000049,
+      "imposters": [
+        {
+          "expected": "ダ",
+          "accepted": false
+        },
+        {
+          "expected": "ヅ",
+          "accepted": false
+        },
+        {
+          "expected": "ェ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ジ",
+      "recognized": "ジ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.816799999999944,
+      "imposters": [
+        {
+          "expected": "バ",
+          "accepted": false
+        },
+        {
+          "expected": "オ",
+          "accepted": false
+        },
+        {
+          "expected": "キ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ぺ",
+      "recognized": "ぺ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.9149999999999636,
+      "imposters": [
+        {
+          "expected": "が",
+          "accepted": false
+        },
+        {
+          "expected": "そ",
+          "accepted": false
+        },
+        {
+          "expected": "こ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "こ",
+      "recognized": "こ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.779800000000023,
+      "imposters": [
+        {
+          "expected": "が",
+          "accepted": false
+        },
+        {
+          "expected": "ゃ",
+          "accepted": false
+        },
+        {
+          "expected": "ぜ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ム",
+      "recognized": "ム",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.630800000000022,
+      "imposters": [
+        {
+          "expected": "キ",
+          "accepted": false
+        },
+        {
+          "expected": "ベ",
+          "accepted": false
+        },
+        {
+          "expected": "ゾ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "へ",
+      "recognized": "へ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.3898000000000366,
+      "imposters": [
+        {
+          "expected": "っ",
+          "accepted": false
+        },
+        {
+          "expected": "ど",
+          "accepted": false
+        },
+        {
+          "expected": "で",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "び",
+      "recognized": "び",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 4.205000000000041,
+      "imposters": [
+        {
+          "expected": "ぐ",
+          "accepted": false
+        },
+        {
+          "expected": "も",
+          "accepted": false
+        },
+        {
+          "expected": "づ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "い",
+      "recognized": "い",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.252999999999929,
+      "imposters": [
+        {
+          "expected": "お",
+          "accepted": false
+        },
+        {
+          "expected": "ぷ",
+          "accepted": false
+        },
+        {
+          "expected": "の",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ユ",
+      "recognized": "ュ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": false,
+      "latencyMs": 1.8237000000000307,
+      "imposters": [
+        {
+          "expected": "リ",
+          "accepted": false
+        },
+        {
+          "expected": "ロ",
+          "accepted": false
+        },
+        {
+          "expected": "ホ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ふ",
+      "recognized": "ふ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.6316000000000486,
+      "imposters": [
+        {
+          "expected": "つ",
+          "accepted": false
+        },
+        {
+          "expected": "も",
+          "accepted": false
+        },
+        {
+          "expected": "ほ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ご",
+      "recognized": "ご",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.886700000000019,
+      "imposters": [
+        {
+          "expected": "ま",
+          "accepted": false
+        },
+        {
+          "expected": "ぎ",
+          "accepted": false
+        },
+        {
+          "expected": "し",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ぐ",
+      "recognized": "ぐ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 2.578800000000001,
+      "imposters": [
+        {
+          "expected": "ろ",
+          "accepted": false
+        },
+        {
+          "expected": "と",
+          "accepted": false
+        },
+        {
+          "expected": "ほ",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "の",
+      "recognized": "の",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.951400000000035,
+      "imposters": [
+        {
+          "expected": "こ",
+          "accepted": false
+        },
+        {
+          "expected": "ー",
+          "accepted": false
+        },
+        {
+          "expected": "て",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "ゴ",
+      "recognized": "ゴ",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 3.296100000000024,
+      "imposters": [
+        {
+          "expected": "ピ",
+          "accepted": false
+        },
+        {
+          "expected": "グ",
+          "accepted": false
+        },
+        {
+          "expected": "ー",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    },
+    {
+      "set": "synthetic",
+      "algorithm": "legacy",
+      "writerId": "w-ef3bc76b",
+      "expected": "り",
+      "recognized": "り",
+      "ok": true,
+      "reason": null,
+      "top1": true,
+      "top3": true,
+      "strictTop1": true,
+      "latencyMs": 1.409400000000005,
+      "imposters": [
+        {
+          "expected": "わ",
+          "accepted": false
+        },
+        {
+          "expected": "も",
+          "accepted": false
+        },
+        {
+          "expected": "し",
+          "accepted": false
+        }
+      ],
+      "falseAccepts": 0
+    }
+  ]
+}

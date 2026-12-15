@@ -2,7 +2,7 @@
  * 作用：把站点静态资源缓存到本地，安装后离线也能打开；更新时自动换缓存。
  * 版本号改动即触发清理旧缓存，格式 kanadrill-v<数字>。
  */
-const CACHE = 'kanadrill-v1';
+const CACHE = 'kanadrill-v2';
 
 /* 应用外壳：安装时预缓存。均为站内相对路径，部署在子目录也正确。 */
 const APP_SHELL = [
@@ -16,6 +16,8 @@ const APP_SHELL = [
   './lessons.js',
   './strokes.js',
   './recog.js',
+  './multifeat.js',
+  './word-recog.js',
   './app.js',
   './pwa.js',
   './icon-192.png',

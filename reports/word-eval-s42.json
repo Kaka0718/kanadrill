@@ -1,0 +1,1491 @@
+{
+  "meta": {
+    "date": "fixed-base (seed 42)",
+    "seed": 42,
+    "words": 60,
+    "wrongSamples": 120,
+    "generator": "synthetic-writer.js (light/medium/heavy mix, no quirks)",
+    "allSynthetic": true
+  },
+  "dictionary": {
+    "builtIn": true,
+    "note": "hybrid rescues use the drill bank + user list (word-recog.js defaults)"
+  },
+  "correct": {
+    "words": 60,
+    "boxes": 193,
+    "classic": {
+      "accepted": 40,
+      "wem": 0.6666666666666666,
+      "charAcc": 0.8911917098445595
+    },
+    "multi": {
+      "accepted": 40,
+      "wem": 0.6666666666666666,
+      "charAcc": 0.8911917098445595
+    },
+    "hybrid": {
+      "accepted": 42,
+      "wem": 0.7,
+      "charAcc": 0.9015544041450777
+    }
+  },
+  "wrong": {
+    "words": 120,
+    "boxes": 386,
+    "classic": {
+      "accepted": 3,
+      "wem": 0.025,
+      "charAcc": 0.616580310880829
+    },
+    "multi": {
+      "accepted": 3,
+      "wem": 0.025,
+      "charAcc": 0.616580310880829
+    },
+    "hybrid": {
+      "accepted": 4,
+      "wem": 0.03333333333333333,
+      "charAcc": 0.6191709844559585
+    },
+    "byFamily": {
+      "sub": {
+        "words": 60,
+        "classic": 0.05,
+        "multi": 0.05,
+        "hybrid": 0.06666666666666667
+      },
+      "scribble": {
+        "words": 60,
+        "classic": 0,
+        "multi": 0,
+        "hybrid": 0
+      }
+    },
+    "farDeltaHybridMinusClassic": 0.008333333333333333
+  },
+  "byFeature": {
+    "sokuon": {
+      "words": 16,
+      "classic": 0.75,
+      "multi": 0.75,
+      "hybrid": 0.75
+    },
+    "yoon": {
+      "words": 13,
+      "classic": 0.6923076923076923,
+      "multi": 0.6923076923076923,
+      "hybrid": 0.6923076923076923
+    },
+    "choon": {
+      "words": 12,
+      "classic": 0.3333333333333333,
+      "multi": 0.3333333333333333,
+      "hybrid": 0.4166666666666667
+    },
+    "dakuten": {
+      "words": 12,
+      "classic": 0.9166666666666666,
+      "multi": 0.9166666666666666,
+      "hybrid": 0.9166666666666666
+    },
+    "handakuten": {
+      "words": 12,
+      "classic": 0.6666666666666666,
+      "multi": 0.6666666666666666,
+      "hybrid": 0.75
+    }
+  },
+  "samples": {
+    "correct": [
+      {
+        "word": "いっこ",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "おっと",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "きって",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "きっと",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "こっち",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "さっか",
+        "feature": "sokuon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "さっき",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "そっち",
+        "feature": "sokuon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ねっこ",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "みっつ",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "むっつ",
+        "feature": "sokuon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "もっと",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "いしゃ",
+        "feature": "yoon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "おしゃれ",
+        "feature": "yoon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "おちゃ",
+        "feature": "yoon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かいしゃ",
+        "feature": "yoon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かしゅ",
+        "feature": "yoon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かのじょ",
+        "feature": "yoon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "きしゃ",
+        "feature": "yoon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "きゅう",
+        "feature": "yoon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きょう",
+        "feature": "yoon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "きょねん",
+        "feature": "yoon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "きんぎょ",
+        "feature": "yoon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "くしゃみ",
+        "feature": "yoon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "アート",
+        "feature": "choon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "イエロー",
+        "feature": "choon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ウール",
+        "feature": "choon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "エラー",
+        "feature": "choon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "オーナー",
+        "feature": "choon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "オーロラ",
+        "feature": "choon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ガーゼ",
+        "feature": "choon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "カーソル",
+        "feature": "choon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カーテン",
+        "feature": "choon",
+        "classic": false,
+        "multi": false,
+        "hybrid": true
+      },
+      {
+        "word": "カード",
+        "feature": "choon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カヌー",
+        "feature": "choon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カラー",
+        "feature": "choon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "あご",
+        "feature": "dakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "いご",
+        "feature": "dakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "うで",
+        "feature": "dakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "えだ",
+        "feature": "dakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "えび",
+        "feature": "dakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "おじ",
+        "feature": "dakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "おび",
+        "feature": "dakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "がか",
+        "feature": "dakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "えんぴつ",
+        "feature": "handakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "さんぽ",
+        "feature": "handakuten",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "しんぱい",
+        "feature": "handakuten",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "せんぱい",
+        "feature": "handakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "たんぽぽ",
+        "feature": "handakuten",
+        "classic": false,
+        "multi": false,
+        "hybrid": true
+      },
+      {
+        "word": "てんぷら",
+        "feature": "handakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "へんぴん",
+        "feature": "handakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "いっぽん",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "いろえんぴつ",
+        "feature": "handakuten",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "きっぷ",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "しゅっぱつ",
+        "feature": "sokuon",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "すっぱい",
+        "feature": "sokuon",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ああ",
+        "feature": "plain",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "あいて",
+        "feature": "plain",
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "あう",
+        "feature": "plain",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "あお",
+        "feature": "plain",
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      }
+    ],
+    "wrong": [
+      {
+        "word": "いっこ",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いっこ",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おっと",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おっと",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きって",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きって",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きっと",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きっと",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "こっち",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "こっち",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "さっか",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "さっか",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "さっき",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "さっき",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "そっち",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "そっち",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ねっこ",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ねっこ",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "みっつ",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "みっつ",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "むっつ",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "むっつ",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "もっと",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "もっと",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いしゃ",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いしゃ",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おしゃれ",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おしゃれ",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おちゃ",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おちゃ",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かいしゃ",
+        "family": "sub",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かいしゃ",
+        "family": "scribble",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かしゅ",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かしゅ",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かのじょ",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "かのじょ",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きしゃ",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きしゃ",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きゅう",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きゅう",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きょう",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きょう",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きょねん",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きょねん",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きんぎょ",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きんぎょ",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "くしゃみ",
+        "family": "sub",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "くしゃみ",
+        "family": "scribble",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "アート",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "アート",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "イエロー",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "イエロー",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ウール",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ウール",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "エラー",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "エラー",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "オーナー",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "オーナー",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "オーロラ",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "オーロラ",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ガーゼ",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ガーゼ",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カーソル",
+        "family": "sub",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カーソル",
+        "family": "scribble",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カーテン",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カーテン",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カード",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カード",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カヌー",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カヌー",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カラー",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "カラー",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "あご",
+        "family": "sub",
+        "at": 0,
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "あご",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いご",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いご",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "うで",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "うで",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "えだ",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "えだ",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "えび",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "えび",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おじ",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おじ",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おび",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "おび",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "がか",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": true
+      },
+      {
+        "word": "がか",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "えんぴつ",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "えんぴつ",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "さんぽ",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "さんぽ",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "しんぱい",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "しんぱい",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "せんぱい",
+        "family": "sub",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "せんぱい",
+        "family": "scribble",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "たんぽぽ",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "たんぽぽ",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "てんぷら",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "てんぷら",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "へんぴん",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "へんぴん",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いっぽん",
+        "family": "sub",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いっぽん",
+        "family": "scribble",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いろえんぴつ",
+        "family": "sub",
+        "at": 4,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "いろえんぴつ",
+        "family": "scribble",
+        "at": 4,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きっぷ",
+        "family": "sub",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "きっぷ",
+        "family": "scribble",
+        "at": 2,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "しゅっぱつ",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "しゅっぱつ",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "すっぱい",
+        "family": "sub",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "すっぱい",
+        "family": "scribble",
+        "at": 3,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "ああ",
+        "family": "sub",
+        "at": 0,
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "ああ",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "あいて",
+        "family": "sub",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "あいて",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "あう",
+        "family": "sub",
+        "at": 0,
+        "classic": true,
+        "multi": true,
+        "hybrid": true
+      },
+      {
+        "word": "あう",
+        "family": "scribble",
+        "at": 0,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "あお",
+        "family": "sub",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      },
+      {
+        "word": "あお",
+        "family": "scribble",
+        "at": 1,
+        "classic": false,
+        "multi": false,
+        "hybrid": false
+      }
+    ]
+  },
+  "notes": [
+    "ALL SAMPLES ARE SYNTHETIC - never quote these numbers as real-handwriting accuracy.",
+    "WEM = share of words accepted; charAcc = share of boxes accepted (rescued boxes count as accepted for hybrid).",
+    "FAR = share of wrong samples accepted (one box swapped to a confusable kana, or scribbled).",
+    "hybrid rescue rule: word matched target exactly via the dictionary AND every failed box is plausible ink spelled as its expected char."
+  ]
+}

@@ -525,7 +525,19 @@ function rankKana(raw, { topK = 5, script = 'all' } = {}) {
   };
 }
 
-const api = { verify, verifyKana, verifyPrepared, prepareInk, rankKana, VOICE };
+// Stage-3 A/B support: expose the existing internal building blocks as an
+// ADDITIVE export. Nothing above this line changes - verify(), verifyKana()
+// and rankKana() keep their exact signatures and return shapes. The new
+// multi-feature module reuses these primitives so both algorithms share the
+// same preprocessing, templates and verdict gates; only the ranking score
+// differs, which makes an A/B comparison meaningful.
+const internals = {
+  scoreCandidate, rankPrepared, getCandidatePool,
+  match, lean, voiceLean, dist, judge, metaOf,
+  F, FF, CFG, BIG, same,
+};
+
+const api = { verify, verifyKana, verifyPrepared, prepareInk, rankKana, VOICE, internals };
 if (typeof module !== 'undefined') module.exports = api;
 else window.KanaRecog = api;
 

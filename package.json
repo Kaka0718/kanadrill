@@ -2,6 +2,15 @@
   "name": "kanadrill",
   "private": true,
   "scripts": {
-    "test": "node --test && node tools/lint-data.js"
+    "test": "node --test && node tools/lint-data.js",
+    "import:dataset": "node tools/import-dataset.js",
+    "export:dataset": "node tools/export-dataset.js",
+    "synthetic:dataset": "node tools/gen-synthetic-dataset.js",
+    "eval": "node tools/evaluate-recognition.js",
+    "eval:word": "node tools/evaluate-word.js",
+    "confusion": "node tools/confusion-matrix.js",
+    "bench:word": "node tools/word-bench.js",
+    "probe:undo": "node tools/undo-probe.js --run",
+    "probe:offline": "node tools/offline-probe.js"
   }
 }

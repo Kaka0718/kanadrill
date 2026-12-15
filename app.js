@@ -1,5 +1,14 @@
 const { KANA, TABLES, LOOKUP, tokenize, checkAnswer, firstMismatch, toRomaji, difficulty } = KanaCheck;
 const { verify: verifyKana } = KanaRecog;
+// hybrid dictation check: 'multi' runs the Stage-3 multi-feature scorer (structure
+// channels + the fine-map dakuten signal promoted into the ranking), 'classic'
+// keeps the old path selectable. Both scorers share prepareInk, the template
+// cache and the verdict gates - only the ranking score differs, and both return
+// exactly the same shape (ok / candidates / ...), which is all padCheck consumes.
+const RECOG_MODE = 'multi';   // 'multi' | 'classic' - old path kept, not deleted
+const verifyBox = RECOG_MODE === 'multi' && window.KanaMultiFeat
+  ? (raw, expected) => KanaMultiFeat.verifyKanaMulti(raw, expected)
+  : (raw, expected) => verifyKana(raw, expected);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
@@ -359,23 +368,38 @@ function padCheck() {
   const q = quiz.items[quiz.i];
   const results = pad.boxes.map((st, i) => {
     const strokes = st.strokes.map(s => s.map(([x, y]) => [x / st.size * 109, y / st.size * 109]));
-    const v = strokes.length ? verifyKana(strokes, pad.chars[i]) : { ok: false, reason: 'empty' };
+    const v = strokes.length ? verifyBox(strokes, pad.chars[i]) : { ok: false, reason: 'empty', candidates: [] };
     padMark(st, v.ok);
     return v;
   });
+  // hybrid: whole-word candidate pass over the per-box top-K (no box is prepared
+  // or ranked twice), then the dictionary prior may rescue a failed box only when
+  // the word matched the target AND the ink there is plausible - a scribbled box
+  // or a word the ink clearly spells differently is never overridden
+  const verdict = window.WordRecog
+    ? WordRecog.jointVerdict(results, q.k)
+    : { word: null, ok: results.every(r => r.ok), rescued: [] };
   const boxes = pad.boxes;
   pad.font.then(() => boxes.forEach(padRedraw));
-  const bad = results.map((r, i) => ({ r, i })).filter(x => !x.r.ok);
   quiz.phase = 'reveal';
   revealCard(q);
   $('btnPaper').hidden = true;
   $('padBar').hidden = true;
-  settle(!bad.length, '', true);
+  settle(verdict.ok, '', true);
   const fb = $('qFb');
-  if (!bad.length) {
-    fb.querySelector('.big').textContent = '✓ 写对了 · 自动核对';
+  if (verdict.ok) {
+    const note = verdict.rescued.length
+      ? ` · 整词核对（第 ${verdict.rescued.map(i => i + 1).join('、')} 格按「${q.k}」通过）`
+      : ' · 自动核对';
+    fb.querySelector('.big').textContent = '✓ 写对了' + note;
+    // per-box and whole-word results shown together: on a plain all-correct
+    // word, say what the word-level pass confirmed as well (a rescue already
+    // names the word in the headline)
+    if (pad.chars.length > 1 && !verdict.rescued.length && verdict.word && verdict.word.recognized === q.k)
+      fb.insertAdjacentHTML('beforeend', `<div class="why">整词核对：<b lang="ja">${esc(q.k)}</b> ✓</div>`);
     clearTimeout(autoId); autoId = setTimeout(next, 1400);
   } else {
+    const bad = results.map((r, i) => ({ r, i })).filter(x => !x.r.ok);
     const why = bad.map(({ r, i }) => {
       const at = pad.chars.length > 1 ? `第 ${i + 1} 格` : '';
       if (r.reason === 'empty') return at + '没写';
@@ -384,6 +408,8 @@ function padCheck() {
     }).join('；');
     fb.querySelector('.big').textContent = '× 核对没过';
     fb.insertAdjacentHTML('beforeend', `<div class="why">${esc(why)}。浅色字是标准写法，看错了可以改判。</div>`);
+    if (verdict.word && verdict.word.recognized && verdict.word.recognized !== q.k && pad.chars.length > 1)
+      fb.insertAdjacentHTML('beforeend', `<div class="why">整词看着像 <b lang="ja">${esc(verdict.word.recognized)}</b></div>`);
   }
 }
 function undoLink() {

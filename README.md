@@ -60,6 +60,41 @@
 判不了的：笔顺（方向栅格不看先后）、小写假名的大小（っ 和 つ 判为同一个）、
 长音符 ー（一道大致水平的横就算对）。
 
+## 整词识别
+
+`word-recog.js` 在单字识别之上做整词组合：每格取 Top-K 候选，Beam Search 组合成词，
+再用内置题库 + 我的词表（或调用方传入的词典）做**弱先验**消歧——词典只能在「每个格子
+的笔迹都还说得过去」且「总距离差距在容差带（0.15）以内」时翻盘，错误笔迹永远不会被
+词典强行纠正。Canvas 一格一个假名的输入方式不变。API、算法说明与性能数据见
+[docs/word-recog.md](docs/word-recog.md)。
+
+```js
+const { recognizeWord } = WordRecog;                       // 浏览器全局
+const r = recognizeWord(pad.boxes.map(st => st.strokes), { dictionary: [q.k] });
+// r.recognized / r.reason / r.dictionaryMatch / r.margin / r.candidates
+```
+
+听写核对已按 hybrid 模式接入：每格多特征识别（`verifyKanaMulti`，可用
+`app.js` 里的 `RECOG_MODE = 'classic'` 切回旧路径）+ 整词候选组合 + 词典弱
+先验，词典只在「整词命中题目词且错格笔迹可信」时救回，乱涂与明显错字永不
+被覆盖。接入细节、验证记录与性能/准确率对比见 [docs/integration.md](docs/integration.md)。
+
+## 数据集与评估
+
+上面表格的数字全部来自合成形变。要看**真人笔迹**下的真实表现，走 `datasets/` 的采集与评估
+流程：笔迹 JSON 格式、匿名规则、导入/判重命令见 [datasets/README.md](datasets/README.md)。
+
+```bash
+node tools/import-dataset.js --in records.json --set real   # 导入 + 校验 + 判重
+node tools/export-dataset.js --out backup.json              # 备份 / 导出（可原样导回）
+node tools/evaluate-recognition.js                          # writer 划分 + 全套指标 + 混淆矩阵
+node tools/confusion-matrix.js --in reports/xxx.predictions.json --set real
+```
+
+评估按书写者划分训练/评估两池（同一人绝不跨池），输出 Top-1 / Top-3 / Macro-F1 / FAR /
+FRR / P95 延迟；真人与合成数据分开报告，合成数字永远不会被当成真人准确率。
+`recog.js` 的识别逻辑不随数据集变化，评估只读不写。
+
 ## 导入自己的词表
 
 「我的单词表」面板里三种写法都认，一行一个词：
