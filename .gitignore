@@ -23,3 +23,9 @@ shots/
 
 # local writer identity notes - NEVER commit (datasets/README.md privacy rule)
 writers.local.json
+
+# Capacitor generated web assets (rebuilt by npm run prepare:web)
+www/
+
+# Android local SDK path (never commit)
+android/local.properties

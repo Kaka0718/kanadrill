@@ -1,0 +1,6 @@
+{
+  "appId": "com.kanadrill.app",
+  "appName": "KanaDrill",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

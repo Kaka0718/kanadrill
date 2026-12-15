@@ -11,6 +11,13 @@
     "confusion": "node tools/confusion-matrix.js",
     "bench:word": "node tools/word-bench.js",
     "probe:undo": "node tools/undo-probe.js --run",
-    "probe:offline": "node tools/offline-probe.js"
+    "probe:offline": "node tools/offline-probe.js",
+    "prepare:web": "node tools/prepare-web.js",
+    "cap:sync": "npm run prepare:web && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/cli": "8.7.1",
+    "@capacitor/core": "8.7.1"
   }
 }
