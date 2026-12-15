@@ -54,7 +54,6 @@ jobs:
           echo "Using sdkmanager: $SDKMGR"
           yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
           "$SDKMGR" "platforms;android-36" "build-tools;36.0.0"
-          echo "$SDK" >> "$GITHUB_ENV"
 
       - name: Install dependencies (npm ci)
         run: npm ci
