@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { KANA, TABLES, LOOKUP, tokenize, toRomaji, checkAnswer, firstMismatch, difficulty } = require('../check.js');
+const { KANA, TABLES, LOOKUP, tokenize, toRomaji, checkAnswer, firstMismatch, difficulty, kanaOutcomes } = require('../check.js');
+const DATA = require('../data.js');
 
 test('tokenize keeps the kana each slot came from', () => {
   assert.deepEqual(tokenize('きょうと').map(s => s.t), ['きょ', 'う', 'と']);
@@ -69,6 +70,83 @@ test('tokenize flags unknown characters', () => {
   assert.ok(tokenize('あゃ').some(s => s.unk));
   assert.ok(tokenize('きゃ').every(s => s.e));
   assert.equal(toRomaji('日'), '?');
+});
+
+test('tokenize says where in the word each slot sits', () => {
+  // [t, from, len] per token; a yoon slot covers both of its characters
+  const spans = w => tokenize(w).map(s => [s.t, s.from, s.len]);
+  assert.deepEqual(spans('きゃく'), [['きゃ', 0, 2], ['く', 2, 1]]);
+  assert.deepEqual(spans('サッカー'), [['サ', 0, 1], [undefined, 1, 1], ['カ', 2, 1], [undefined, 3, 1]]);
+  assert.deepEqual(spans('しんぶん'), [['し', 0, 1], ['ん', 1, 1], ['ぶ', 2, 1], ['ん', 3, 1]]);
+  // an unknown character is a token of its own
+  assert.deepEqual(spans('あゃ'), [['あ', 0, 1], [undefined, 1, 1]]);
+  assert.deepEqual(spans(''), []);
+});
+
+test('token ranges cover every word end to end', () => {
+  const words = DATA.words.map(w => w.k).concat(KANA.map(e => e.k), KANA.map(e => e.h).filter(Boolean));
+  for (const w of words) {
+    let end = 0;
+    for (const s of tokenize(w)) {
+      assert.equal(s.from, end, w);
+      if (s.t) assert.equal(w.slice(s.from, s.from + s.len), s.t, w);
+      end += s.len;
+    }
+    assert.equal(end, w.length, w);
+  }
+});
+
+/* ---------- kanaOutcomes: what one answered item says about its kana ---------- */
+
+test('kanaOutcomes: a wrong handwritten word is wrong only where a box failed', () => {
+  const hand = (boxes, rescued) => ({ src: 'hand', boxes, rescued });
+  const K = (kana, ok) => ({ kana, ok });
+  // by place, not by value: only the second こ
+  assert.deepEqual(kanaOutcomes('ここ', false, hand([true, false], [])), [K('こ', true), K('こ', false)]);
+  assert.deepEqual(kanaOutcomes('ここ', false, hand([false, true], [])), [K('こ', false), K('こ', true)]);
+  // a syllable over two boxes is wrong once, whichever of them failed
+  assert.deepEqual(kanaOutcomes('きゃく', false, hand([true, false, true], [])), [K('きゃ', false), K('く', true)]);
+  assert.deepEqual(kanaOutcomes('きゃく', false, hand([false, false, true], [])), [K('きゃ', false), K('く', true)]);
+  assert.deepEqual(kanaOutcomes('きゃく', false, hand([false, true, true], [])), [K('きゃ', false), K('く', true)]);
+  // a rescued box is not wrong
+  assert.deepEqual(kanaOutcomes('さかな', false, hand([true, false, true], [1])), [K('さ', true), K('か', true), K('な', true)]);
+  // rescued next to unrescued: only the unrescued one counts
+  assert.deepEqual(kanaOutcomes('さかな', false, hand([false, false, true], [0])), [K('さ', true), K('か', false), K('な', true)]);
+  // っ and ー are no kana of their own: their boxes belong to nobody
+  assert.deepEqual(kanaOutcomes('サッカー', false, hand([true, false, true, false], [])), [K('サ', true), K('カ', true)]);
+  // an unknown character has no slot either
+  assert.deepEqual(kanaOutcomes('あゃ', false, hand([true, false], [])), [K('あ', true)]);
+});
+
+test('kanaOutcomes: a typed answer is wrong at the slot it failed at, nowhere else', () => {
+  const type = miss => ({ src: 'type', miss });
+  const K = (kana, ok) => ({ kana, ok });
+  assert.deepEqual(kanaOutcomes('ここ', false, type(firstMismatch('ここ', 'koka'))), [K('こ', true), K('こ', false)]);
+  assert.deepEqual(kanaOutcomes('さかな', false, type(firstMismatch('さかな', 'sagana'))), [K('さ', true), K('か', false), K('な', true)]);
+  // a miss on a sokuon or chouon names no kana
+  assert.deepEqual(kanaOutcomes('きって', false, type(1)), [K('き', true), K('て', true)]);
+  // a miss out of range names none either
+  assert.deepEqual(kanaOutcomes('ねこ', false, type(99)), [K('ね', true), K('こ', true)]);
+});
+
+test('kanaOutcomes: without per-kana evidence the answer is null - nothing is guessed', () => {
+  for (const src of ['paper', 'mcq', 'giveup']) {
+    assert.equal(kanaOutcomes('さかな', false, { src }), null);
+    assert.equal(kanaOutcomes('さかな', true, { src }), null);
+  }
+  assert.equal(kanaOutcomes('さかな', false, undefined), null);
+  assert.equal(kanaOutcomes('さかな', true, null), null);
+  // the pad was overruled and the word declared wrong: nothing says which kana
+  assert.equal(kanaOutcomes('さかな', false, { src: 'hand' }), null);
+});
+
+test('kanaOutcomes: a correct word is right in every kana, whatever the pad first said', () => {
+  const K = (kana, ok) => ({ kana, ok });
+  const all = ks => ks.map(k => K(k, true));
+  assert.deepEqual(kanaOutcomes('ここ', true, { src: 'hand', boxes: [true, false], rescued: [1] }), all(['こ', 'こ']));
+  assert.deepEqual(kanaOutcomes('さかな', true, { src: 'hand' }), all(['さ', 'か', 'な']));
+  assert.deepEqual(kanaOutcomes('ここ', true, { src: 'type', miss: -1 }), all(['こ', 'こ']));
+  assert.deepEqual(kanaOutcomes('きゃくサッカー', true, { src: 'type', miss: -1 }), all(['きゃ', 'く', 'サ', 'カ']));
 });
 
 test('checkAnswer accepts hepburn variants', () => {

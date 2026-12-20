@@ -1,4 +1,4 @@
-const { KANA, TABLES, LOOKUP, tokenize, checkAnswer, firstMismatch, toRomaji, difficulty } = KanaCheck;
+const { KANA, TABLES, LOOKUP, tokenize, checkAnswer, firstMismatch, toRomaji, difficulty, kanaOutcomes } = KanaCheck;
 const { verify: verifyKana } = KanaRecog;
 // hybrid dictation check: 'multi' runs the Stage-3 multi-feature scorer (structure
 // channels + the fine-map dakuten signal promoted into the ranking), 'classic'
@@ -385,7 +385,9 @@ function padCheck() {
   revealCard(q);
   $('btnPaper').hidden = true;
   $('padBar').hidden = true;
-  settle(verdict.ok, '', true);
+  // the record keeps what backs the verdict - each box's own result and where the whole-word
+  // pass stepped in - so the kana stats can tell か from さ and な; the ink itself stays on the pad
+  settle(verdict.ok, '', true, { src: 'hand', boxes: results.map(r => r.ok), rescued: verdict.rescued });
   const fb = $('qFb');
   if (verdict.ok) {
     const note = verdict.rescued.length
@@ -506,7 +508,7 @@ function reveal() {
 }
 function judge(ok) {
   if (!quiz || quiz.phase !== 'reveal' || Date.now() < lockUntil) return;
-  settle(ok, '', true);
+  settle(ok, '', true, { src: 'paper' });
 }
 function meanTail(q) { return q.m ? `（${esc(q.m)}）` : ''; }
 function rubyWord(q, miss) {
@@ -516,10 +518,13 @@ function rubyWord(q, miss) {
     return `<ruby${i === miss ? ' class="miss"' : ''}>${esc(t)}<rt>${rt}</rt></ruby>`;
   }).join('');
 }
-function settle(ok, ans, self) {
+// ev, when there is any, is what backs the verdict and is kept on the record for the kana
+// stats: { src: 'hand' | 'paper' | 'mcq' | 'type' | 'giveup', ... } - see kanaOutcomes in
+// check.js for what each source can say about the individual kana
+function settle(ok, ans, self, ev) {
   const q = quiz.items[quiz.i];
   quiz.phase = 'fb';
-  quiz.records.push({ ...q, ok, ans, self: !!self });
+  quiz.records.push({ ...q, ok, ans, self: !!self, ev });
   ok ? quiz.ok++ : quiz.no++;
   live();
   $('qBar').style.width = ((quiz.i + 1) / quiz.items.length * 100) + '%';
@@ -553,6 +558,10 @@ function flip(idx) {
   if (!r) return;
   r.ok = !r.ok;
   r.ok ? (quiz.ok++, quiz.no--) : (quiz.ok--, quiz.no++);
+  // a person overruled the pad, so its per-box flags no longer describe this verdict: drop
+  // them. The kana stats then follow the final verdict alone - right means every kana of the
+  // word is right, wrong means nothing says which kana was the wrong one, so none is guessed
+  if (r.ev) r.ev = { src: r.ev.src };
   live();
   if (idx === quiz.i && quiz.phase === 'fb') {
     $('qCard').className = 'qcard good';
@@ -581,7 +590,7 @@ function mcqPick(i) {
     if (quiz.mcq[j] === q.k) b.classList.add('right');
     else if (j === i) b.classList.add('wrong');
   });
-  settle(ok, '', false);
+  settle(ok, '', false, { src: 'mcq' });
   if (!ok) {
     const w = $('qWord'); w.className = 'kword'; w.textContent = q.k; fitWord();  // reveal the right kana
     setRows(['rowNext']);
@@ -591,7 +600,10 @@ function submit() {
   if (!quiz || quiz.phase !== 'ask' || quiz.mode !== 'r') return;
   const raw = $('qInput').value;
   if (!raw.trim()) { $('qInput').focus(); return; }
-  settle(checkAnswer(quiz.items[quiz.i].k, raw), raw.trim(), false);
+  const q = quiz.items[quiz.i], ans = raw.trim(), ok = checkAnswer(q.k, ans);
+  // the kana the input failed at is the one counted wrong; the same kana elsewhere in the
+  // word is not implicated
+  settle(ok, ans, false, { src: 'type', miss: ok ? -1 : firstMismatch(q.k, ans) });
 }
 function next() {
   if (!quiz || quiz.phase !== 'fb') return;
@@ -617,18 +629,15 @@ function bumpDay(n) {
   day.n += n;
   store.set('day', day);
 }
-// which kana in a record were wrong: the one the typed answer failed at, or all of them when self-graded / given up
-function wrongKana(r) {
-  const slots = tokenize(r.k).filter(s => s.t);
-  if (r.ok) return { all: slots.map(s => s.t), bad: [] };
-  if (r.self || !r.ans) return { all: slots.map(s => s.t), bad: slots.map(s => s.t) };
-  const mi = firstMismatch(r.k, r.ans);
-  const bad = tokenize(r.k)[mi];
-  return { all: slots.map(s => s.t), bad: bad && bad.t ? [bad.t] : [] };
-}
+// the kana a wrong record got wrong, by its place in the word (kanaOutcomes in check.js).
+// A record without per-kana evidence - graded on paper, multiple choice, given up, or a
+// verdict a person overrode - names none; nothing guesses where the mistake was
 function weakLine(records) {
   const cnt = {};
-  records.forEach(r => wrongKana(r).bad.forEach(t => { cnt[t] = (cnt[t] || 0) + 1; }));
+  records.forEach(r => {
+    const o = kanaOutcomes(r.k, r.ok, r.ev);
+    if (o) o.forEach(x => { if (!x.ok) cnt[x.kana] = (cnt[x.kana] || 0) + 1; });
+  });
   const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 4);
   return top.length ? '本组出错的假名：' + top.map(([t, n]) => `<b lang="ja">${esc(t)}</b>×${n}`).join(' ') : '';
 }
@@ -645,8 +654,9 @@ async function finish() {
     if (r.ok) { if (e) { e.s++; if (e.s >= 2) { delete B[r.k]; removed++; } } }
     else { if (!e) added++; B[r.k] = { w: (e ? e.w : 0) + 1, s: 0 }; }
     const s = stat[r.k] || [0, 0]; s[0]++; if (!r.ok) s[1]++; stat[r.k] = s;
-    const wk = wrongKana(r);
-    wk.all.forEach(t => { const x = kstat[t] || [0, 0]; wk.bad.includes(t) ? x[1]++ : x[0]++; kstat[t] = x; });
+    // kana stats move only on per-kana evidence; a record without any leaves them as they are
+    const ko = kanaOutcomes(r.k, r.ok, r.ev);
+    if (ko) ko.forEach(x => { const s = kstat[x.kana] || [0, 0]; s[x.ok ? 0 : 1]++; kstat[x.kana] = s; });
   });
   store.set('bank', bank); store.set('stat', stat); store.set('kana', kstat);
   const last = hist.find(h => h.label === quiz.label);
@@ -870,7 +880,7 @@ $('btnPadClear').onclick = padClear;
 $('btnYes').onclick = () => judge(true);
 $('btnNo').onclick = () => judge(false);
 $('btnNext').onclick = next;
-$('btnGiveup').onclick = () => quiz && quiz.phase === 'ask' && quiz.mode === 'r' && settle(false, '', false);
+$('btnGiveup').onclick = () => quiz && quiz.phase === 'ask' && quiz.mode === 'r' && settle(false, '', false, { src: 'giveup' });
 let exitArmed = 0;
 $('btnExit').onclick = () => {
   const dt = Date.now() - exitArmed;

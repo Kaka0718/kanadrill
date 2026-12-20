@@ -88,20 +88,22 @@ const SPECIAL = { 'こんにちは': 'konnichiwa', 'こんばんは': 'konbanwa'
 
 const SMALL = 'ゃゅょャュョァィゥェォ';
 
+// every token also carries its place in the word: from = index of its first character,
+// len = how many characters it covers (きゃ is one token over two)
 function tokenize(word) {
   const out = []; let i = 0;
   while (i < word.length) {
-    const ch = word[i];
-    if (ch === 'っ' || ch === 'ッ') { out.push({ sok: true }); i++; continue; }
-    if (ch === 'ー') { out.push({ cho: true }); i++; continue; }
+    const ch = word[i], from = i;
+    if (ch === 'っ' || ch === 'ッ') { out.push({ sok: true, from, len: 1 }); i++; continue; }
+    if (ch === 'ー') { out.push({ cho: true, from, len: 1 }); i++; continue; }
     const nx = word[i + 1];
     const two = nx && SMALL.includes(nx) ? ch + nx : null;
     let e = null, len = 1;
     if (two && LOOKUP[two]) { e = LOOKUP[two]; len = 2; }
     else if (LOOKUP[ch]) e = LOOKUP[ch];
-    else { out.push({ unk: ch }); i++; continue; }
+    else { out.push({ unk: ch, from, len: 1 }); i++; continue; }
     i += len;
-    out.push(e.r === 'n' ? { n: true, t: ch } : { e, t: two && len === 2 ? two : ch });
+    out.push(e.r === 'n' ? { n: true, t: ch, from, len } : { e, t: two && len === 2 ? two : ch, from, len });
   }
   return out;
 }
@@ -188,7 +190,43 @@ function difficulty(word) {
   return score <= 3 ? 0 : score <= 5 ? 1 : 2;
 }
 
-const api = { KANA, TABLES, LOOKUP, tokenize, toRomaji, normalizeAnswer, checkAnswer, firstMismatch, difficulty };
+// how each kana of an answered item fared: one { kana, ok } per kana slot of the word, in
+// word order. The kana stats and the result page both read a record through this function.
+// A slot is matched to the handwriting boxes by its place in the word (きゃ is the two
+// characters from..from+len), never by its value, so a kana that occurs twice in a word is
+// counted on its own each time.
+//   ev is what backs the verdict - the ink itself is never kept:
+//     src 'hand' + { boxes, rescued }  the handwriting pad: an ok flag per box (one box per
+//                         character) and the boxes the whole-word pass let through. A
+//                         rescued box is not wrong; a slot with several boxes is wrong
+//                         once, however many of them failed.
+//     src 'type' + { miss }  a typed answer: index of the first slot the input failed at
+//   Only the pad and the typed answer say anything about the individual kana. A word graded
+//   on paper, picked in multiple choice or given up (src 'paper' | 'mcq' | 'giveup') leaves
+//   the kana stats alone, right or wrong: null. A wrong verdict whose ev carries neither
+//   boxes nor miss (a person overruled the pad) is null for the same reason - nothing says
+//   which kana was wrong, so none is guessed. A correct verdict needs no evidence: every
+//   kana of the word is right.
+function kanaOutcomes(word, ok, ev) {
+  if (!ev || (ev.src !== 'hand' && ev.src !== 'type')) return null;
+  const S = tokenize(word), slots = S.filter(s => s.t);
+  if (ok) return slots.map(s => ({ kana: s.t, ok: true }));
+  let wrong = null;
+  if (ev.boxes) {
+    const boxes = ev.boxes, rescued = ev.rescued || [];
+    wrong = s => {
+      for (let i = s.from; i < s.from + s.len; i++) if (boxes[i] === false && !rescued.includes(i)) return true;
+      return false;
+    };
+  } else if (ev.miss != null) {
+    const bad = S[ev.miss];
+    wrong = s => s === bad;
+  }
+  if (!wrong) return null;
+  return slots.map(s => ({ kana: s.t, ok: !wrong(s) }));
+}
+
+const api = { KANA, TABLES, LOOKUP, tokenize, toRomaji, normalizeAnswer, checkAnswer, firstMismatch, difficulty, kanaOutcomes };
 if (typeof module !== 'undefined') module.exports = api;
 else window.KanaCheck = api;
 
