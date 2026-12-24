@@ -16,23 +16,140 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const WORD = new Map(DATA.words.map(w => [w.k, w]));
 
 /* ---------------- storage ---------------- */
+// Everything the page keeps goes through KanaStorage (storage.js): a write that fails is
+// returned and never swallowed, and a stored value that does not hold its shape is reported
+// and kept as it is - see saveNotice().
 const KEY = 'kanadrill:v1:';
-const store = {
-  get(k, d) { try { const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} },
+const opened = KanaStorage.detect();
+const store = KanaStorage.open(opened.backend, opened.state);
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const isPair = v => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite);
+const isHist = h => isObj(h) && Number.isFinite(h.t) && typeof h.label === 'string' && Number.isFinite(h.ok) && Number.isFinite(h.total) && Number.isFinite(h.s);
+// what each key must hold, as a whole and entry by entry
+const SHAPE = {
+  bank: [v => isObj(v) && Object.values(v).every(isObj), isObj],        // per mode: k -> {w: wrong count, s: correct streak}
+  hist: [v => Array.isArray(v) && v.every(isHist), isHist],
+  stat: [v => isObj(v) && Object.values(v).every(isPair), isPair],      // k -> [seen, wrong]
+  kana: [v => isObj(v) && Object.values(v).every(isPair), isPair],      // kana -> [ok, wrong]
+  day: [v => v === null || (isObj(v) && typeof v.d === 'string' && Number.isFinite(v.n) && Number.isFinite(v.streak)), null],
+  settings: [v => isObj(v) && (v.kanaTypes === undefined || Array.isArray(v.kanaTypes)), null],
+  refScript: [v => ['h', 'k', 'b'].includes(v), null],
 };
-let bank = store.get('bank', { r: {}, d: {} });   // per mode: k -> {w: wrong count, s: correct streak}
-let hist = store.get('hist', []);
-let stat = store.get('stat', {});                 // k -> [seen, wrong]
-let kstat = store.get('kana', {});                // kana -> [ok, wrong]
-let day = store.get('day', null);
+// read a key. A stored value that does not hold its shape is neither thrown away nor written
+// over: the entries that do hold are used, the stored text stays until a person confirms
+// (saveNotice), and writes to the key wait until then
+function load(k, fallback) {
+  const r = store.read(KEY + k, SHAPE[k][0], fallback), part = SHAPE[k][1];
+  if (r.state !== 'damaged') return r.value;
+  // keep the entries that hold their shape, in a container of the kind the key uses
+  if (!part || !(isObj(r.value) || Array.isArray(r.value))) return fallback;
+  if (Array.isArray(fallback)) return Array.isArray(r.value) ? r.value.filter(part) : fallback;
+  return isObj(r.value) ? Object.fromEntries(Object.entries(r.value).filter(([, x]) => part(x))) : fallback;
+}
+// what did not land, with the value it should have had. retrySave() writes these and nothing
+// else: the settlement itself never runs a second time
+const unsaved = {};                        // key (without the prefix) -> { value, code }
+// write a key and forget any older value that was waiting for it. A failure is only returned:
+// the caller decides whether it is kept for a retry (save) or pressed again (the clear buttons)
+function put(k, v) {
+  const r = store.write(KEY + k, v);
+  if (r.ok) delete unsaved[k];
+  return r;
+}
+// write a key; keep what did not land, so the notice can say so and the retry can write it
+function save(k, v) {
+  const r = put(k, v);
+  if (!r.ok) unsaved[k] = { value: JSON.parse(JSON.stringify(v)), code: r.code };
+  return r;
+}
+let bank = Object.assign({ r: {}, d: {} }, load('bank', {}));   // a list saved before a mode existed has no entry for it
+let bankMsg = '';                            // why the last 清空错题本 did not go through, shown until one does
+let hist = load('hist', []);
+let stat = load('stat', {});                 // k -> [seen, wrong]
+let kstat = load('kana', {});                // kana -> [ok, wrong]
+let day = load('day', null);
+
+/* ---------------- what is not saved, and what to do about it ---------------- */
+// the keys by the names the page uses, and the advice for each reason a write did not land
+const KEYNAME = { bank: '错题本', stat: '答题统计', kana: '假名统计', hist: '最近成绩', day: '当日题数', settings: '设置', refScript: '五十音图的显示' };
+const ADVICE = {
+  quota: '浏览器说存储空间不够',
+  blocked: '浏览器不允许这个页面保存数据（隐私模式或站点设置）',
+  damaged: '存储里原来的内容读不懂，已原样保留',
+  gone: '没有可用的存储',
+  io: '保存时出错',
+};
+const advice = code => ADVICE[code] || ADVICE.io;
+const unsavedNames = () => Object.keys(unsaved).map(k => KEYNAME[k]).filter(Boolean);
+const unsavedWhy = () => [...new Set(Object.values(unsaved).map(u => advice(u.code)))].join('；');
+// write what did not land before. It is the kept value that goes out, never a second settlement
+function retrySave() {
+  Object.keys(unsaved).forEach(k => {
+    const r = store.write(KEY + k, unsaved[k].value);
+    if (r.ok) delete unsaved[k]; else unsaved[k].code = r.code;
+  });
+  renderHome();
+  showResSave();
+}
+// a person confirmed replacing the damaged stored value of a key: write what is current for it
+function confirmKey(k) {
+  store.confirm(KEY + k);
+  save(k, unsaved[k] ? unsaved[k].value : { bank, stat, kana: kstat, hist, day, settings: { ...settings, kanaTypes: [...settings.kanaTypes] }, refScript }[k]);
+  renderHome();
+  showResSave();
+}
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+// the notice on the home screen: what is not saved and what can be done about it. It offers a
+// retry, the raw text and a confirmation - never a way out that clears the storage
+function saveNotice() {
+  const lines = [], acts = [];
+  if (store.state !== 'ok') lines.push(store.state === 'blocked'
+    ? '浏览器不允许这个页面保存数据（隐私模式或站点设置）。练习记录和词表都不会被保留。'
+    : '这个环境没有可用的存储，练习记录和词表都不会被保留。');
+  const hurt = Object.keys(SHAPE).filter(k => store.isDamaged(KEY + k));
+  if (hurt.length) {
+    lines.push(`存储里的${hurt.map(k => KEYNAME[k]).join('、')}读不懂（内容损坏）。<b>原值原样保留，没有被改动</b>；读得懂的部分还在用，确认后才会被覆盖。`);
+    hurt.forEach(k => acts.push([`btn-raw-${k}`, `下载${KEYNAME[k]}原值`, () => download(`kanadrill-${k}.原值.txt`, store.raw(KEY + k))],
+      [`btn-confirm-${k}`, `确认替换${KEYNAME[k]}`, () => confirmKey(k)]));
+  }
+  const wordsRaw = UserWords.stored.damaged;
+  if (wordsRaw) {
+    lines.push('存储里的词表读不懂（内容损坏）。<b>原值原样保留，没有被改动</b>；读得懂的词还在，可以先导出备份。');
+    acts.push(['btn-raw-words', '下载词表原值', () => download('我的单词表.原值.txt', wordsRaw)],
+      ['btn-confirm-words', '确认替换词表', () => { UserWords.confirmDamaged(); renderHome(); }]);
+  }
+  const names = unsavedNames();
+  if (names.length) {
+    lines.push(`<b>有内容还没有保存</b>：${names.join('、')}（${unsavedWhy()}）。现在刷新会丢掉这部分。`);
+    acts.unshift(['btnSaveRetry', '重试保存', retrySave]);
+  }
+  $('storeNotice').hidden = !lines.length;
+  $('storeMsg').innerHTML = lines.map(l => `<p>${l}</p>`).join('');
+  $('storeActs').innerHTML = acts.map(([id, label]) => `<button type="button" class="ghost" id="${id}">${label}</button>`).join('');
+  acts.forEach(([id, , fn]) => { $(id).onclick = fn; });
+  showResSave();
+}
+// the result page's own line, for a round whose records did not all land
+function showResSave() {
+  const names = unsavedNames();
+  $('resSaveNote').hidden = !names.length;
+  $('resSaveNote').innerHTML = names.length
+    ? `<b>没有完全保存</b>：${names.join('、')}（${unsavedWhy()}）。现在刷新会丢掉这部分。 <button type="button" class="giveup" id="btnResave">重试保存</button>`
+    : '';
+  if (names.length) $('btnResave').onclick = retrySave;
+}
 
 /* ---------------- settings ---------------- */
 const DEF = { mode: 'r', content: 'wh', diff: 'all', kanaTypes: ['sei', 'dak', 'han', 'yo'], kanaScript: 'b', countSel: '20', custom: 50 };
-const settings = Object.assign({}, DEF, store.get('settings', {}));
+const settings = Object.assign({}, DEF, load('settings', {}));
 settings.kanaTypes = new Set(settings.kanaTypes);
 const wantCount = () => settings.countSel === 'custom' ? settings.custom : +settings.countSel;
-const saveSettings = () => store.set('settings', { ...settings, kanaTypes: [...settings.kanaTypes] });
+const saveSettings = () => save('settings', { ...settings, kanaTypes: [...settings.kanaTypes] });
 
 const MODE = [['r', '认读 · 看假名写读音'], ['d', '听写 · 看读音写假名'], ['m', '选择 · 看释义选假名']];
 const CONTENT = [['wh', '平假名单词'], ['wk', '片假名单词'], ['wm', '混合单词'], ['kana', '单个假名'], ['mine', '我的词表']];
@@ -144,6 +261,7 @@ function afterSetting() {
   $('btnStart').textContent = settings.mode === 'd' ? '开始听写' : settings.mode === 'm' ? '开始选择题' : '开始测验';
   saveSettings();
   renderBank();
+  saveNotice();
 }
 
 /* ---------------- tts ---------------- */
@@ -627,7 +745,6 @@ function bumpDay(n) {
     day = { d: t, n: 0, streak: day && day.d === dayKey(y) ? day.streak + 1 : 1 };
   }
   day.n += n;
-  store.set('day', day);
 }
 // the kana a wrong record got wrong, by its place in the word (kanaOutcomes in check.js).
 // A record without per-kana evidence - graded on paper, multiple choice, given up, or a
@@ -658,12 +775,16 @@ async function finish() {
     const ko = kanaOutcomes(r.k, r.ok, r.ev);
     if (ko) ko.forEach(x => { const s = kstat[x.kana] || [0, 0]; s[x.ok ? 0 : 1]++; kstat[x.kana] = s; });
   });
-  store.set('bank', bank); store.set('stat', stat); store.set('kana', kstat);
+  // five keys, written one after the other: an earlier one landing says nothing about the next.
+  // Each key that does not land is kept in `unsaved` with this round's final value, and the
+  // retry writes that value again - the settlement above never runs twice
+  save('bank', bank); save('stat', stat); save('kana', kstat);
   const last = hist.find(h => h.label === quiz.label);
   hist.unshift({ t: Date.now(), mode: quiz.mode, label: quiz.label, ok, total, s: secs });
   hist = hist.slice(0, 20);
-  store.set('hist', hist);
+  save('hist', hist);
   bumpDay(total);
+  save('day', day);
   renderHome();
 
   $('resSub').textContent = quiz.label + '　' + new Date().toLocaleDateString('zh-CN');
@@ -713,7 +834,7 @@ function renderBank() {
   const n = settings.mode === 'd' ? nd : settings.mode === 'm' ? nm : nr;
   const total = nr + nd + nm;
   $('bankCnt').textContent = total ? `认读 ${nr} · 听写 ${nd} · 选择 ${nm}` : '';
-  $('bankInfo').textContent = total ? '连对两次自动移出。练错题按当前题型出题。' : '错题本是空的，答错的题会自动记到这里。';
+  $('bankInfo').textContent = bankMsg || (total ? '连对两次自动移出。练错题按当前题型出题。' : '错题本是空的，答错的题会自动记到这里。');
   $('btnBank').disabled = !n; $('btnBank').textContent = n ? `练错题（${Math.min(n, 40)}）` : '练错题';
   $('btnClear').disabled = !total; $('btnClear').textContent = '清空错题本';
 }
@@ -734,10 +855,11 @@ function renderHome() {
   const t = $('today');
   if (day && day.d === dayKey(new Date())) { t.hidden = false; t.textContent = `今天 ${day.n} 题 · 连续 ${day.streak} 天`; }
   else t.hidden = true;
+  saveNotice();
 }
 
 /* ---------------- kana chart ---------------- */
-let refScript = store.get('refScript', 'h');
+let refScript = load('refScript', 'h');
 const REF_SCRIPT = [['h', '平假名'], ['k', '片假名'], ['b', '对照']];
 const SECTIONS = [
   { id: 'sei', title: '清音', types: ['sei'], cols: 5, head: ['a', 'i', 'u', 'e', 'o'] },
@@ -860,7 +982,7 @@ function renderCount() {
   sync();
 }
 renderCount();
-seg($('segRefScript'), REF_SCRIPT, () => refScript, v => { refScript = v; store.set('refScript', v); renderRef(); });
+seg($('segRefScript'), REF_SCRIPT, () => refScript, v => { refScript = v; save('refScript', v); renderRef(); });
 afterSetting();
 
 $('btnStart').onclick = startFromSettings;
@@ -905,7 +1027,16 @@ let clearArmed = 0;
 $('btnClear').onclick = () => {
   const dt = Date.now() - clearArmed;
   if (dt <= 400) return;
-  if (dt < 2500) { clearArmed = 0; bank = { r: {}, d: {}, m: {} }; store.set('bank', bank); renderHome(); return; }
+  if (dt < 2500) {
+    clearArmed = 0;
+    const next = { r: {}, d: {}, m: {} }, r = put('bank', next);
+    // the book is cleared in the page only once that is stored, so the two cannot disagree.
+    // Pressing 清空错题本 again is the retry
+    bankMsg = r.ok ? '' : `没有清空错题本：${advice(r.code)}。再点一次「清空错题本」重试。`;
+    if (r.ok) bank = next;
+    renderHome();
+    return;
+  }
   clearArmed = Date.now(); $('btnClear').textContent = '再点一次确认清空';
   setTimeout(() => { if (clearArmed) { clearArmed = 0; renderHome(); } }, 2500);
 };
@@ -927,22 +1058,36 @@ function renderUw() {
       + (UserWords.size > 8 ? `<span class="minor">… 共 ${UserWords.size} 条</span>` : '')
     : '';
 }
-function uwImport(text) {
+// text whose import did not land, kept so the person can retry without finding it again
+let retryImport = null;
+function uwImport(text, from) {
   const res = UserWords.parse(text, WRITABLE);
-  if (res.added.length) UserWords.add(res.added);
   const msgs = [];
-  if (res.added.length) msgs.push(`✓ 导入 ${res.added.length} 条`);
+  let saved = true;
+  if (res.added.length) {
+    const r = UserWords.add(res.added);
+    if (r.ok) { msgs.push(`✓ 导入 ${res.added.length} 条`); retryImport = null; }
+    else {
+      // nothing was added and the list is as it was; the text waits here for a retry
+      retryImport = { text: String(text), from };
+      saved = false;
+      msgs.push(`没有保存：${advice(r.code)}。词表没有变化，${from === 'file' ? '文件内容已保留' : '你导入的内容还在'}，可以重试。` +
+        `<button type="button" class="giveup" id="btnUwRetry">重试导入</button>`);
+    }
+  }
   if (res.dup.length) msgs.push(`${res.dup.length} 条重复已跳过`);
   if (res.notes && res.notes.length) msgs.push(`注意：${res.notes.join('、')} 不在手写识别库（共 157 个假名），这些词只能用于认读/选择题`);
   if (res.errors.length) msgs.push(res.errors.slice(0, 5).join('<br>') + (res.errors.length > 5 ? `<br>… 共 ${res.errors.length} 处问题` : ''));
   $('uwMsg').innerHTML = msgs.join('<br>') || '没有可导入的内容';
-  $('uwMsg').className = 'minor' + (res.errors.length ? ' warn' : '');
-  if (res.added.length) $('uwText').value = '';
+  $('uwMsg').className = 'minor' + (res.errors.length || !saved ? ' warn' : '');
+  // what was typed is cleared only once it is safely in the list
+  if (saved && from === 'paste') $('uwText').value = '';
   renderUw(); afterSetting();
+  if (retryImport) $('btnUwRetry').onclick = () => { const t = retryImport; if (t) uwImport(t.text, t.from); };
 }
-$('btnUwAdd').onclick = () => uwImport($('uwText').value);
+$('btnUwAdd').onclick = () => uwImport($('uwText').value, 'paste');
 $('btnUwFile').onclick = () => $('uwFile').click();
-if ($('btnUwDemo')) $('btnUwDemo').onclick = () => uwImport(LESSONS[0].text);
+if ($('btnUwDemo')) $('btnUwDemo').onclick = () => uwImport(LESSONS[0].text, 'demo');
 $('uwFile').onchange = async e => {
   const f = e.target.files[0];
   if (!f) return;
@@ -954,25 +1099,32 @@ $('uwFile').onchange = async e => {
     $('uwMsg').className = 'minor warn';
     return;
   }
-  try { uwImport(await f.text()); } catch (err) { $('uwMsg').textContent = '读取失败：' + err.message; }
+  try { uwImport(await f.text(), 'file'); } catch (err) { $('uwMsg').textContent = '读取失败：' + err.message; $('uwMsg').className = 'minor warn'; }
 };
-$('btnUwExport').onclick = () => {
-  const blob = new Blob([UserWords.exportText()], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = '我的单词表.txt'; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-};
+$('btnUwExport').onclick = () => download('我的单词表.txt', UserWords.exportText());
 let uwClearArmed = 0;
 $('btnUwClear').onclick = () => {
   const dt = Date.now() - uwClearArmed;
   if (dt <= 400) return;
-  if (dt < 2500) { uwClearArmed = 0; UserWords.clear(); $('btnUwClear').textContent = '清空'; $('uwMsg').textContent = '已清空'; renderUw(); afterSetting(); return; }
+  if (dt < 2500) {
+    uwClearArmed = 0;
+    const r = UserWords.clear();
+    $('btnUwClear').textContent = '清空';
+    // the list is cleared only once that is stored; the button is pressed again to retry
+    $('uwMsg').textContent = r.ok ? '已清空' : `没有清空：${advice(r.code)}。词表没有变化；再点「清空」并确认一次即可重试。`;
+    $('uwMsg').className = 'minor' + (r.ok ? '' : ' warn');
+    renderUw(); afterSetting();
+    return;
+  }
   uwClearArmed = Date.now(); $('btnUwClear').textContent = '再点一次确认清空';
   setTimeout(() => { if (uwClearArmed) { uwClearArmed = 0; $('btnUwClear').textContent = '清空'; } }, 2500);
 };
 $('uwList').addEventListener('click', e => {
   const b = e.target.closest('[data-del]');
-  if (b) { UserWords.remove(b.dataset.del); renderUw(); afterSetting(); }
+  if (!b) return;
+  const r = UserWords.remove(b.dataset.del);
+  if (!r.ok) { $('uwMsg').innerHTML = `没有删除「${esc(b.dataset.del)}」：${advice(r.code)}。词表没有变化，再点一次 × 重试。`; $('uwMsg').className = 'minor warn'; }
+  renderUw(); afterSetting();
 });
 renderUw();
 

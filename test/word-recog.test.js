@@ -184,6 +184,8 @@ test('handakuten: ぱ ink keeps ぱ on top and the word matches the bank', () =>
 
 test('the user word list feeds the prior: bank-absent words match with source user', () => {
   const UW = require(repo('words.js'));
+  const { memory } = require(repo('storage.js'));
+  UW.use(memory());                                       // node has no localStorage
   assert.ok(!BANK.includes('カッパ'), 'guard: the test word must be absent from the bank');
   try {
     UW.add([{ k: 'カッパ', m: '河童' }]);

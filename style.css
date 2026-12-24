@@ -25,6 +25,13 @@ a{color:var(--blue)}
 .installbar button{flex:none;border:1.5px solid var(--blue);color:#fff;background:var(--blue-fill);
   border-radius:999px;padding:6px 16px;font-weight:600;min-height:38px}
 .installbar .ix{flex:none;border:none;background:none;color:var(--gray);font-size:20px;padding:0 4px;min-height:38px}
+/* storage notice: what is not saved, with a retry, the raw text and a confirmation - never a reset */
+.notice{border-color:var(--red);background:var(--red-soft)}
+.notice #storeMsg p{font-size:13.5px;line-height:1.65}
+.notice #storeMsg p+p{margin-top:6px}
+.notice #storeMsg b{color:var(--red)}
+.notice #storeActs{margin-top:10px}
+.notice #storeActs:empty{display:none}
 .masthead{background:var(--blue-fill);color:#fff;border-radius:10px;padding:22px 22px 18px;position:relative;overflow:hidden}
 .masthead::after{content:"あいうえお";position:absolute;right:-6px;bottom:-26px;font-family:var(--kana);
   font-size:64px;font-weight:600;color:rgba(255,255,255,.08);letter-spacing:2px;pointer-events:none}
@@ -178,6 +185,8 @@ body.tts .spk{display:inline-block}
 .resbtns{margin-top:16px;display:flex;flex-direction:column;gap:8px}
 .resbtns .primary{margin-top:0}
 .banknote{text-align:center;margin-top:10px}
+.banknote.unsaved{color:var(--red);line-height:1.7}
+.banknote.unsaved .giveup{color:var(--red);margin-left:4px}
 
 /* ---------- kana chart ---------- */
 .refhead{position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0 8px;margin:-6px 0 0}

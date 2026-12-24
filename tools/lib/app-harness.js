@@ -12,7 +12,7 @@ const vm = require('node:vm');
 
 const ROOT = path.join(__dirname, '..', '..');
 // page scripts in index.html order; the three recognisers are stand-ins defined in boot()
-const SCRIPTS = ['check.js', 'data.js', 'words.js', 'lessons.js', 'strokes.js', 'app.js'];
+const SCRIPTS = ['storage.js', 'check.js', 'data.js', 'words.js', 'lessons.js', 'strokes.js', 'app.js'];
 
 // a canvas 2d context takes any call and any property write
 const fakeCtx = () => new Proxy({}, {
@@ -21,15 +21,18 @@ const fakeCtx = () => new Proxy({}, {
 });
 
 function fakeElement(tag) {
+  const listeners = {};
   const el = {
     tagName: tag, style: { setProperty() {} }, dataset: {}, hidden: false, disabled: false, clientWidth: 800,
     classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
-    appendChild(c) { return c; }, append() {}, addEventListener() {}, setAttribute() {},
+    appendChild(c) { return c; }, append() {}, setAttribute() {},
+    addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
     getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 600 }),
     querySelector: () => fakeElement('div'), querySelectorAll: () => [],
     insertAdjacentHTML() {}, closest: () => null, focus() {}, remove() {}, click() {},
   };
   if (tag === 'canvas') el.getContext = fakeCtx;
+  el._listeners = listeners;
   return el;
 }
 
@@ -60,13 +63,14 @@ function kanaDelta(before = {}, after = {}) {
 function boot(storage = makeStorage(), root = ROOT) {
   const els = new Map();
   const timers = [];
+  const anchors = [], blobs = [];       // what the page created for a download, and the data it holds
   const recog = {
     pad: [],        // per-box ok flags, consumed in box order; a missing flag counts as ok
     rescued: [],    // box positions the whole-word pass lets through
   };
   const document = {
     getElementById: id => { if (!els.has(id)) els.set(id, fakeElement('#' + id)); return els.get(id); },
-    createElement: fakeElement,
+    createElement: tag => { const el = fakeElement(tag); anchors.push(el); return el; },
     createTextNode: () => ({}),
     querySelector: () => null,
     querySelectorAll: () => [],
@@ -88,6 +92,10 @@ function boot(storage = makeStorage(), root = ROOT) {
     setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
     clearTimeout() {}, setInterval: () => 0, clearInterval() {},
     scrollTo() {}, addEventListener() {},
+    // a download is an <a download> pointing at an object URL of a Blob: keep both, so a test can
+    // read back what the page offered
+    Blob,
+    URL: { createObjectURL: blob => { blobs.push(blob); return 'blob:' + blobs.length; }, revokeObjectURL() {} },
   };
   sandbox.window = sandbox;
   // recognition stand-ins; app.js binds verifyBox to them at load and calls WordRecog at check time
@@ -107,7 +115,10 @@ function boot(storage = makeStorage(), root = ROOT) {
   };
   const ctx = vm.createContext(sandbox);
   const run = (code, filename) => vm.runInContext(code, ctx, { filename });
-  for (const f of SCRIPTS) run(fs.readFileSync(path.join(root, f), 'utf8'), f);
+  for (const f of SCRIPTS) {
+    const file = path.join(root, f);
+    if (fs.existsSync(file)) run(fs.readFileSync(file, 'utf8'), f);   // an older tree has no storage.js
+  }
 
   return {
     storage, recog, timers, el: document.getElementById,
@@ -135,6 +146,10 @@ function boot(storage = makeStorage(), root = ROOT) {
     next() { run('next()'); },
     // the undo link (改判), whatever it is bound to at this moment
     undo() { run('$("btnUndo").onclick()'); },
+    // run the listeners an element was given through addEventListener (e.g. the word list's ×)
+    fire(id, type, event) { (els.get(id)._listeners[type] || []).forEach(fn => fn(event)); },
+    // what the page offered for download so far: [{ name, blob }] - blob.text() gives the content
+    downloads: () => anchors.filter(el => el.download).map(el => ({ name: el.download, blob: blobs[+el.href.slice(5) - 1] })),
   };
 }
 

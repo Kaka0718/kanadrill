@@ -2,9 +2,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const UW = require('../words.js');
+const { memory } = require('../storage.js');
 const STROKES = require('../strokes.js');
 const { verify } = require('../recog.js');
 const LESSONS = require('../lessons.js');
+
+// node has no localStorage: say where the list lives (an explicit in-memory storage)
+UW.use(memory());
 
 const WRITABLE = new Set(Object.keys(STROKES));
 const lesson1 = LESSONS[0].text;

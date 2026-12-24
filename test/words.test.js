@@ -1,7 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const UW = require('../words.js');
+const { memory } = require('../storage.js');
 const { toRomaji } = require('../check.js');
+// node has no localStorage: say where the list should live
+UW.use(memory());
 
 test('import: comma / tab / space / full-width separators', () => {
   UW.clear();

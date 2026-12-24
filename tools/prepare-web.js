@@ -19,6 +19,7 @@ const FILES = [
   'sw.js',
   'check.js',
   'data.js',
+  'storage.js',
   'words.js',
   'lessons.js',
   'strokes.js',

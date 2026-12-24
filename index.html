@@ -34,6 +34,12 @@
       <a class="pill" href="#ref">五十音图 ›</a>
     </div>
 
+    <!-- only shown when something is not saved or a stored value cannot be read (app.js: saveNotice) -->
+    <div class="panel notice" id="storeNotice" hidden>
+      <div id="storeMsg"></div>
+      <div class="row" id="storeActs"></div>
+    </div>
+
     <div class="grid">
       <div class="col col-main">
     <div class="panel">
@@ -167,6 +173,7 @@
       <p class="allright" id="resPerfect" hidden>全对，这一组过关！</p>
     </div>
     <p class="minor banknote" id="resBankNote" hidden></p>
+    <p class="minor banknote unsaved" id="resSaveNote" hidden></p>
     <div class="resbtns">
       <button class="primary" id="btnAgain">再来一组</button>
       <button class="ghost red" id="btnRedoWrong">只练这次的错题</button>
@@ -188,6 +195,7 @@
 </div>
 <script src="check.js"></script>
 <script src="data.js"></script>
+<script src="storage.js"></script>
 <script src="words.js"></script>
 <script src="lessons.js"></script>
 <script src="strokes.js"></script>

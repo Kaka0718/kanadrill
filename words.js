@@ -2,17 +2,34 @@
 // accepts textbook word lists too: "1 中国（ちゅうごく）① [名]" or "学校 がっこう 学校"
 const UserWords = (() => {
   const KEY = 'kanadrill:v1:userWords';
+  const Storage = typeof module !== 'undefined' ? require('./storage.js') : window.KanaStorage;
   // hiragana / katakana blocks (incl. ー). kanji or latin letters are not kana
   const KANA_RE = /^[぀-ゟ゠-ヿ]+$/;
   const KANJI_RE = /^[\u3400-\u9fff々〆]+$/;
   const PITCH_RE = /[\u2460-\u2473\u24EA]/g;          // ①-⑳ ⓪
   const POS_RE = /[\[［〔]\s*([^\[\]［］〔〕]{1,3})\s*[\]］〕]/g;
   let words = [];
-  try {
-    const v = JSON.parse(localStorage.getItem(KEY));
-    if (Array.isArray(v)) words = v.filter(w => w && typeof w.k === 'string' && typeof w.m === 'string');
-  } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(words)); } catch (e) {} };
+  // the shape an entry has had since the first version: k and m are strings
+  const entry = w => !!w && typeof w === 'object' && typeof w.k === 'string' && typeof w.m === 'string';
+  // where the list lives. In the page that is localStorage; node has none, so a node test
+  // attaches one with use() - and until then no change pretends to be saved
+  const found = Storage.detect();
+  let store = Storage.open(found.backend, found.state);
+  // entries that do not hold the shape are not loaded. The stored text they came from is kept
+  // as it is (stored().damaged) and no write goes over it until a person confirms
+  function load() {
+    const r = store.read(KEY, v => Array.isArray(v) && v.every(entry), []);
+    words = Array.isArray(r.value) ? r.value.filter(entry) : [];
+  }
+  // every change takes the same route: build the whole list as it would be, store it, and only
+  // when that has landed let it replace the list in memory. A write that fails leaves the list
+  // as it was and says why - nothing is reported as done before it is saved.
+  function commit(next) {
+    const r = store.write(KEY, next);
+    if (r.ok) words = next;
+    return r;
+  }
+  load();
 
   // drop sequence numbers, bullets and stray punctuation before a word
   function clean(raw) {
@@ -93,12 +110,24 @@ const UserWords = (() => {
   }
   return {
     parse,
-    add(list) { words = words.concat(list); save(); },
-    remove(k) { words = words.filter(w => w.k !== k); save(); },
-    clear() { words = []; save(); },
+    add(list) {
+      const have = new Set(words.map(w => w.k));
+      const fresh = list.filter(w => !have.has(w.k));     // a word is in the list once, however often it is added
+      return Object.assign(commit(words.concat(fresh)), { added: fresh.length });
+    },
+    remove(k) { return commit(words.filter(w => w.k !== k)); },
+    clear() { return commit([]); },
     exportText() { return words.map(line).join('\n'); },
     get words() { return words; },
     get size() { return words.length; },
+    // node has no localStorage: say where the list should live (KanaStorage.memory(), or any
+    // getItem / setItem object); the list is read back from it
+    use(storage) { store = Storage.open(storage); load(); },
+    // what is known about the stored list: the state of the storage, and the raw text when the
+    // stored list could not be understood (kept untouched until confirmed)
+    get stored() { return { state: store.state, damaged: store.raw(KEY) }; },
+    // a person has looked at that text and agreed to replace it with what could be read
+    confirmDamaged() { store.confirm(KEY); return commit(words); },
   };
 })();
 if (typeof module !== 'undefined') module.exports = UserWords;
